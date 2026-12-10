@@ -1,0 +1,2 @@
+# Byte-exact distribution: no end-of-line conversion on checkout or commit.
+* -text

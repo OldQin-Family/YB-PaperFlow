@@ -124,7 +124,7 @@
 |---|---|---|---:|
 | `E_TRACE_IN_PACKAGE` | `--trace` 落点在包目录内，或与包内件是**同一 inode**（包外硬链接别名） | `path`／`hardlink` | 2 |
 
-- **硬链接判定**：路径前缀之外再按 `(st_dev, st_ino)` 比对包内文件集；件数以 `MANIFEST.sha256` 的条目数为准（0.9.2 为 147 条）；目标不存在（stat 失败）回退路径前缀结论。
+- **硬链接判定**：路径前缀之外再按 `(st_dev, st_ino)` 比对包内文件集；件数以 `MANIFEST.sha256` 的条目数为准（0.9.2 为 148 条）；目标不存在（stat 失败）回退路径前缀结论。
 - **纵深**：trace 先写同目录 `.tmp` 再 `os.replace`——即使别名判定被绕过，替换目录项也不污染包内原 inode。
 
 ### 221 三条家规
@@ -136,7 +136,7 @@
 ### 222 家规：可预测名不许直接 `open("w")`
 
 - 写穿根因＝**可预测路径名＋截断 open**：目标若是指向包内件的硬链接，`open("w")` 会直接截断包内原文件。临时件一律 `tempfile.mkstemp` 随机独占名＋`os.replace`；固定名写点（`.write_test`／`.owner`／report `--out`／回滚 `_restore`）写前必须 `_same_entity_in_package()` 守卫，命中 `E_WRITE_HARDLINK detail=<role>`（`report_out`／`staging_owner`／`rollback`）或 `E_WORKDIR_PROBE_UNSAFE` fail closed。
-- 同实体判定单一实现 `_same_entity_in_package(path)`：按 `(st_dev, st_ino)` 扫包内文件集；件数以 `MANIFEST.sha256` 的条目数为准（0.9.2 为 147 条）；路径不存在／stat 失败不算命中（不存在的路径不可能是硬链接）。
+- 同实体判定单一实现 `_same_entity_in_package(path)`：按 `(st_dev, st_ino)` 扫包内文件集；件数以 `MANIFEST.sha256` 的条目数为准（0.9.2 为 148 条）；路径不存在／stat 失败不算命中（不存在的路径不可能是硬链接）。
 - **（222 时口径，已被 229 替代）** `.write_test` 当时语义：先同实体判定（命中**不 unlink**），否则存在即 remove、`O_EXCL` 独占创建 2 字节（0600）；EEXIST 竞态同判 `E_WORKDIR_PROBE_UNSAFE`。229 起改为 `mkstemp` 随机名、写完即删（best-effort）、不再 remove 旧固定名；旧固定名仅作只读同实体守卫。
 - trace 临时件运行期被换成包内件硬链接：`_trace_dump` 返回 2，main 的 finally 把成功 rc 升为 2，报 `E_TRACE_IN_PACKAGE detail=hardlink_tmp`。
 

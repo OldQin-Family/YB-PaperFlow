@@ -1,3 +1,4 @@
+.gitattributes
 CHANGELOG.md
 DEVELOPMENT.md
 LICENSE

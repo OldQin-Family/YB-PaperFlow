@@ -164,12 +164,12 @@
   },
   "package": {
     "snapshot_of": "0.9.2 对外首发（落包后）",
-    "files": 149,
-    "bytes": 9049008,
+    "files": 150,
+    "bytes": 9049304,
     "manifest": "MANIFEST.sha256",
-    "manifest_entries": 147,
-    "v1": "0c5feeb92e3354b3e7eb7d88fcfc5105d2f315834b0f2d7a77eb92e54f2431c3",
-    "v1_note": "按相对路径排序，逐件 rel|sha256\n 拼 UTF-8 后取 SHA256；site.json 自身与两个 MANIFEST 不计入（自指不可解），即 MANIFEST 的 147 条目再减 site.json 自身",
+    "manifest_entries": 148,
+    "v1": "345f56c2a9f54ba96a67ba20d5f51657b887e375e3bf01a134519717287300b9",
+    "v1_note": "按相对路径排序，逐件 rel|sha256\n 拼 UTF-8 后取 SHA256；site.json 自身与两个 MANIFEST 不计入（自指不可解），即 MANIFEST 的 148 条目再减 site.json 自身",
     "note": "此块由打包步骤按 MANIFEST 重新生成；逐件指纹以 MANIFEST.sha256 为准，本文件不复写"
   },
   "key_files": {
@@ -285,9 +285,9 @@
       ],
       "anchors": {
         "paperflow_sha256_8": "3ace8b82",
-        "files": 149,
-        "bytes": 9049008,
-        "v1_prefix": "0c5feeb9"
+        "files": 150,
+        "bytes": 9049304,
+        "v1_prefix": "345f56c2"
       }
     }
   ],
