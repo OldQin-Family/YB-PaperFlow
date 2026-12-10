@@ -1,0 +1,447 @@
+{
+  "schema": "yb-paperflow-gate/2",
+  "ok": false,
+  "png_bytes": 303613,
+  "png_sha256_16": "6177d173e078be9e",
+  "html_bytes": 11354,
+  "html_sha256_16": "81a61067f276d493",
+  "natural_height": 2102,
+  "natural_source": "probe",
+  "slack_max": 500,
+  "max_gap": 44.0,
+  "max_gap_ok": true,
+  "threshold": 500,
+  "pair_natural_height": 2102,
+  "natural_delta": 0,
+  "probe": {
+    "samples": [
+      2102,
+      2102,
+      2102
+    ],
+    "variance": 0
+  },
+  "inputs": {
+    "html": {
+      "path": "fig.html",
+      "sha256": "81a61067f276d493a5bd6a5053595fe123343577d388a0da341c00c21d136e99",
+      "bytes": 11354
+    },
+    "png": {
+      "path": "fail.png",
+      "sha256": "6177d173e078be9e0cf2104a18822d26836da40ce029c2c2f7bbe28e0f8319c9",
+      "bytes": 303613
+    },
+    "pair": {
+      "path": "fail.png.pair.json",
+      "sha256": "7be5ad5686715a47157b93c06e6dda647719e55029fcb503f1aa9455955c70ce",
+      "bytes": 536
+    }
+  },
+  "checks_run": 41,
+  "checks_passed": 40,
+  "checks_failed": 1,
+  "checks_skipped": [
+    "draft",
+    "draft-lock",
+    "terms",
+    "lang.cjk"
+  ],
+  "checks": [
+    {
+      "name": "lang.valid",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "dom.snapshot",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "png.decode",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.read",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.type",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.schema",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.package_version",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.template",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.dict",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.path_relative",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.path_basename",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.path_realpath",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.sha256_16",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.bytes",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.dict",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.path_relative",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.path_basename",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.path_realpath",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.sha256_16",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.bytes",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.canvas.dict",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.canvas.positive",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "png.dims",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.canvas.equals_png",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "template.canvas.equals_png",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "cli.canvas.parse",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.canvas.equals_cli",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "template.canvas.equals_cli",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.lang",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "draft",
+      "status": "skip",
+      "executed": false,
+      "required": false,
+      "message": "未传 --draft（文字稿未对拍）"
+    },
+    {
+      "name": "draft-lock",
+      "status": "skip",
+      "executed": false,
+      "required": false,
+      "message": "未传 --draft-lock（文字稿冻结未核）"
+    },
+    {
+      "name": "terms",
+      "status": "skip",
+      "executed": false,
+      "required": false,
+      "message": "未传 --terms（术语锁定未核）"
+    },
+    {
+      "name": "html.control_chars",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "lang.cjk",
+      "status": "skip",
+      "executed": false,
+      "required": false,
+      "message": "lang=cn 不裁汉字（只报数）"
+    },
+    {
+      "name": "html.straight_quotes",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "css.class_dupes",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "canvas.dims",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "probe.natural",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "slack",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "gap.max",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pill.structure",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pixel.ring",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pill.count",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pill.lines",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pill.row_width",
+      "status": "fail",
+      "executed": true,
+      "message": "E_PILL_WRAP detail=row_width：胶囊行宽超限（不是文字折行；入口 token「有胶囊折行」仅兼容检索）：DOM 行宽 2260px 超出内容宽 2160px（容差 2px）；逐颗（序号｜首6字｜宽）：#1「回归占位内容」644px／#2「回归占位内容」380px／#3「回归占位内容」380px／#4「回归占位内容」380px／#5「回归占位内容」380px；像素红带对照（仅人眼提示）：行宽 2259px 超出内容宽 2160px"
+    }
+  ],
+  "checked_lang": "cn",
+  "template": "overview-cn",
+  "coverage": {
+    "row_step_px": 2,
+    "col_step_px": 4,
+    "red_tolerance": [
+      30,
+      18,
+      14
+    ],
+    "red_b_min": 28,
+    "line_group_gap_px": 10
+  },
+  "not_checked": [
+    "术语跨张一致",
+    "字形美观",
+    "语义是否答对问题",
+    "红笔花不花"
+  ],
+  "edge_version": "158.0.4370.61",
+  "visible_text_sha256": "5a7674683025195870051155ad23f159cd52a944905d39655ad424b3dbdda6be",
+  "visible_text_chars": 1135,
+  "dom_snapshot_edge_version": "158.0.4370.61",
+  "dom_snapshot_error": null,
+  "visible_text_precheck": {
+    "chars": 1135,
+    "precheck_only": true
+  },
+  "pill": {
+    "source": "dom",
+    "count": 5,
+    "lines": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "row_width": 2260,
+    "body_width": 2160,
+    "x": 120,
+    "text_x": 130,
+    "text_width": 2240
+  },
+  "workdir": "<workdir>",
+  "package_version": "0.9.2",
+  "draft": null,
+  "draft_lock": null,
+  "terms": null,
+  "pair": "<path>/fail.png.pair.json",
+  "fails": [
+    "E_PILL_WRAP detail=row_width：胶囊行宽超限（不是文字折行；入口 token「有胶囊折行」仅兼容检索）：DOM 行宽 2260px 超出内容宽 2160px（容差 2px）；逐颗（序号｜首6字｜宽）：#1「回归占位内容」644px／#2「回归占位内容」380px／#3「回归占位内容」380px／#4「回归占位内容」380px／#5「回归占位内容」380px；像素红带对照（仅人眼提示）：行宽 2259px 超出内容宽 2160px"
+  ],
+  "notes": [
+    "可见 DOM 快照：内容字 1135，VT sha256=5a76746830251958（两次一致）",
+    "正文汉字 1135 处（可见 DOM，参考）",
+    "自然高由稳定 probe 现量（samples=[2102, 2102, 2102] variance=0）",
+    "pair 记录自然高 2102；现量 2102；差值 +0",
+    "自然高 2102",
+    "余量 58px（≤500 合格）",
+    "单段空白最大 44.0px（≤500 合格）",
+    "红色横带 3 段（含节号／描边／motto 框／胶囊边；只报跨度与块数，不裁定。强调红处数须人判，不能拿段数比「≤2 处」）：y70-96 跨x2154–x2183/1块; y1780-1810 跨x934–x1467/1块; y1882-1948 跨x120–x2379/1块",
+    "胶囊 DOM：HTML .foot 1 块／<i> 5（合计 5 颗）；DOM 5 颗／行数 [1, 1, 1, 1, 1]／行宽 2260px／内容宽 2160px",
+    "本闸覆盖面自报：行/列按 2px/4px 采样，小面积红（节号、单标点）可能低于阈值不计入；判红只认 #A0432A±(30,18,14) 且 b≥28；行组间隔 10px；**不看**：术语跨张一致、字形美观、语义是否答对问题——那三条归人。"
+  ],
+  "next": [],
+  "quote_map": [],
+  "fails_view": [
+    {
+      "raw": "E_PILL_WRAP detail=row_width：胶囊行宽超限（不是文字折行；入口 token「有胶囊折行」仅兼容检索）：DOM 行宽 2260px 超出内容宽 2160px（容差 2px）；逐颗（序号｜首6字｜宽）：#1「回归占位内容」644px／#2「回归占位内容」380px／#3「回归占位内容」380px／#4「回归占位内容」380px／#5「回归占位内容」380px；像素红带对照（仅人眼提示）：行宽 2259px 超出内容宽 2160px",
+      "code": "E_PILL_WRAP",
+      "detail": "row_width",
+      "advice": "缩短胶囊文字或加大内容宽；一行放不下就砍字（detail=row_width＝整行超宽、不是文字折行；detail=item_lines＝单颗折行）",
+      "pitfalls": "references/pitfalls.md#布局与余量"
+    }
+  ],
+  "link_source": {
+    "caps": [
+      "vt",
+      "foot",
+      "geom",
+      "gap",
+      "vis",
+      "link"
+    ],
+    "probe_js_sha": "2e916a330f5c718067a382659e7917b63407bdce74b020f8a454a4c67ac0748e",
+    "user_script_count": 0,
+    "native_ok": true,
+    "native": {
+      "clean_realm": true,
+      "getScreenCTM": true,
+      "getPointAtLength": true,
+      "getBoundingClientRect": true,
+      "getComputedStyle": true,
+      "JSON_stringify": true,
+      "querySelectorAll": true,
+      "Function_toString": true,
+      "toJSON_free": true,
+      "op_keys": [
+        "__defineGetter__",
+        "__defineSetter__",
+        "__lookupGetter__",
+        "__lookupSetter__",
+        "__proto__",
+        "constructor",
+        "hasOwnProperty",
+        "isPrototypeOf",
+        "propertyIsEnumerable",
+        "toLocaleString",
+        "toString",
+        "valueOf"
+      ],
+      "instance_hook_free": true
+    },
+    "links": [],
+    "marker_defs": {},
+    "sample_step": 8,
+    "user_script_count_mirror": 0,
+    "event_attr_count": 0,
+    "event_attr_count_mirror": 0
+  }
+}

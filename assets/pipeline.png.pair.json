@@ -1,0 +1,25 @@
+{
+  "schema": "paperflow.pair.v1",
+  "package_version": "0.9.2",
+  "template": "mainline-cn",
+  "canvas": {
+    "width": 2400,
+    "height": 1700
+  },
+  "html": {
+    "path": "pipeline.html",
+    "bytes": 6287,
+    "sha256_16": "bb1f8852f60ab7d7"
+  },
+  "png": {
+    "path": "pipeline.png",
+    "bytes": 272971,
+    "sha256_16": "d10fabf754f902ef"
+  },
+  "draft": null,
+  "gate": {
+    "natural_height": 1638,
+    "slack_max": 100
+  },
+  "created_at": "2026-12-10T22:40:00+08:00"
+}

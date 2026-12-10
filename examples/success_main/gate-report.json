@@ -1,0 +1,516 @@
+{
+  "schema": "yb-paperflow-gate/2",
+  "ok": true,
+  "png_bytes": 331907,
+  "png_sha256_16": "8ca33812ef505025",
+  "html_bytes": 6581,
+  "html_sha256_16": "3d935d51d46110f4",
+  "natural_height": 1682,
+  "natural_source": "probe",
+  "slack_max": 100,
+  "max_gap": 40.0,
+  "max_gap_ok": true,
+  "threshold": 100,
+  "pair_natural_height": 1682,
+  "natural_delta": 0,
+  "probe": {
+    "samples": [
+      1682,
+      1682,
+      1682
+    ],
+    "variance": 0
+  },
+  "inputs": {
+    "html": {
+      "path": "fig.html",
+      "sha256": "3d935d51d46110f4e9f7e87b163e2bf73aafbdf1c2eb1e72addf6cfc6a40fae2",
+      "bytes": 6581
+    },
+    "png": {
+      "path": "fig.png",
+      "sha256": "8ca33812ef505025588a03d6f1af6fa989f1400e4136a244f2d0b8f1d7a7234f",
+      "bytes": 331907
+    },
+    "pair": {
+      "path": "pair.json",
+      "sha256": "a69a8032b36da8390571af64236e3823f23c450c0258814e5fd2d0b5f36c8a18",
+      "bytes": 495
+    },
+    "draft": {
+      "path": "文字稿.md",
+      "sha256": "99249b329ffdf44bbd388afaf56958711a7a865541456db3b7b7d4214ffee83f",
+      "bytes": 1811
+    },
+    "terms": {
+      "path": "terms.json",
+      "sha256": "5726d1d6332838b35882ee10fab32fe141fd94bd056a53623fa6400cf916ff41",
+      "bytes": 444
+    },
+    "draft-lock": {
+      "path": "draft-lock.json",
+      "sha256": "5195b8891f0c0bfe43dc4ba862371a0879a4f3eb115d0f478e32c802856c7437",
+      "bytes": 570
+    },
+    "confirmation": {
+      "path": "确认来源.json",
+      "sha256": "d8ba36c2d3a109e0b9974e4719b00fe4711d66af4066d6bd07d3ad6b43bff21f",
+      "bytes": 176
+    }
+  },
+  "checks_run": 44,
+  "checks_passed": 44,
+  "checks_failed": 0,
+  "checks_skipped": [
+    "lang.cjk"
+  ],
+  "checks": [
+    {
+      "name": "lang.valid",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "dom.snapshot",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "png.decode",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.read",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.type",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.schema",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.package_version",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.template",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.dict",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.path_relative",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.path_basename",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.path_realpath",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.sha256_16",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.bytes",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.dict",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.path_relative",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.path_basename",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.path_realpath",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.sha256_16",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.bytes",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.canvas.dict",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.canvas.positive",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "png.dims",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.canvas.equals_png",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "template.canvas.equals_png",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "cli.canvas.parse",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.canvas.equals_cli",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "template.canvas.equals_cli",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.lang",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "draft",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "draft-lock",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "terms",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "html.control_chars",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "lang.cjk",
+      "status": "skip",
+      "executed": false,
+      "required": false,
+      "message": "lang=cn 不裁汉字（只报数）"
+    },
+    {
+      "name": "html.straight_quotes",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "css.class_dupes",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "canvas.dims",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "probe.natural",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "slack",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "gap.max",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pill.structure",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pixel.ring",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pill.count",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pill.lines",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pill.row_width",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    }
+  ],
+  "checked_lang": "cn",
+  "template": "mainline-cn",
+  "coverage": {
+    "row_step_px": 2,
+    "col_step_px": 4,
+    "red_tolerance": [
+      30,
+      18,
+      14
+    ],
+    "red_b_min": 28,
+    "line_group_gap_px": 10
+  },
+  "not_checked": [
+    "术语跨张一致",
+    "字形美观",
+    "语义是否答对问题",
+    "红笔花不花"
+  ],
+  "edge_version": "158.0.4370.61",
+  "visible_text_sha256": "0c8de51939378a8215ef187749f8012f356f6dadef2f058b4c294214da066d13",
+  "visible_text_chars": 575,
+  "dom_snapshot_edge_version": "158.0.4370.61",
+  "dom_snapshot_error": null,
+  "visible_text_precheck": {
+    "chars": 575,
+    "precheck_only": true
+  },
+  "pill": {
+    "source": "dom",
+    "count": 4,
+    "lines": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "row_width": 2160,
+    "body_width": 2160,
+    "x": 120,
+    "text_x": 282.4,
+    "text_width": 1835.2
+  },
+  "workdir": "<workdir>",
+  "package_version": "0.9.2",
+  "draft": {
+    "path": "<path>/文字稿.md",
+    "content_chars": 555,
+    "html_chars": 575,
+    "visible_chars": 575,
+    "missing": [],
+    "checked": true,
+    "visible_text_sha256": "0c8de51939378a8215ef187749f8012f356f6dadef2f058b4c294214da066d13",
+    "visible_text_chars": 575,
+    "dom_snapshot_edge_version": "158.0.4370.61"
+  },
+  "draft_lock": {
+    "path": "<path>/draft-lock.json",
+    "sha256": "99249b329ffdf44bbd388afaf56958711a7a865541456db3b7b7d4214ffee83f",
+    "bytes": 1811,
+    "content_chars": 555,
+    "checked": true,
+    "confirmation": {
+      "checked": true,
+      "kind": "chat",
+      "ref": "demo:client-confirm-20261123",
+      "source": "确认来源.json",
+      "sha256": "d8ba36c2d3a109e0b9974e4719b00fe4711d66af4066d6bd07d3ad6b43bff21f",
+      "bytes": 176
+    }
+  },
+  "terms": {
+    "path": "<path>/terms.json",
+    "terms": 5,
+    "checked": true,
+    "detail": [
+      {
+        "preferred": "收数",
+        "required": true,
+        "draft_count": 2,
+        "html_count": 2
+      },
+      {
+        "preferred": "选型",
+        "required": true,
+        "draft_count": 2,
+        "html_count": 2
+      },
+      {
+        "preferred": "起稿",
+        "required": true,
+        "draft_count": 2,
+        "html_count": 2
+      },
+      {
+        "preferred": "落笔",
+        "required": true,
+        "draft_count": 3,
+        "html_count": 3
+      },
+      {
+        "preferred": "验收",
+        "required": true,
+        "draft_count": 2,
+        "html_count": 2
+      }
+    ]
+  },
+  "pair": "<path>/pair.json",
+  "fails": [],
+  "notes": [
+    "可见 DOM 快照：内容字 575，VT sha256=0c8de51939378a82（两次一致）",
+    "draft 对拍：可见 DOM 内容字 555 个全在（源码预检 575，precheck_only）",
+    "draft-lock：SHA256／字节／内容字三项同冻结稿",
+    "确认来源 chat：来源文件 SHA256／字节相符",
+    "terms：术语锁定 5 条全过（可见 DOM）",
+    "正文汉字 472 处（可见 DOM，参考）",
+    "自然高由稳定 probe 现量（samples=[1682, 1682, 1682] variance=0）",
+    "pair 记录自然高 1682；现量 1682；差值 +0",
+    "自然高 1682",
+    "余量 18px（≤100 合格）",
+    "单段空白最大 40.0px（≤100 合格）",
+    "红色横带 2 段（含节号／描边／motto 框／胶囊边；只报跨度与块数，不裁定。强调红处数须人判，不能拿段数比「≤2 处」）：y1280-1310 跨x1040–x1356/1块; y1462-1528 跨x120–x2279/1块",
+    "胶囊 DOM：HTML .foot 1 块／<i> 4（合计 4 颗）；DOM 4 颗／行数 [1, 1, 1, 1]／行宽 2160px／内容宽 2160px",
+    "本闸覆盖面自报：行/列按 2px/4px 采样，小面积红（节号、单标点）可能低于阈值不计入；判红只认 #A0432A±(30,18,14) 且 b≥28；行组间隔 10px；**不看**：术语跨张一致、字形美观、语义是否答对问题——那三条归人。"
+  ],
+  "next": [
+    "# 在产物目录执行；若在包根执行，请把 html/png/附件路径改为相对包根",
+    "py -B paperflow.py deliver 'fig.html' 'fig.png' '<gate-report.json>' --to '<交付目录>' --name '<slug>' --draft '文字稿.md' --terms 'terms.json' --draft-lock 'draft-lock.json' --confirm '确认来源.json'"
+  ],
+  "quote_map": [],
+  "link_source": {
+    "caps": [
+      "vt",
+      "foot",
+      "geom",
+      "gap",
+      "vis",
+      "link"
+    ],
+    "probe_js_sha": "2e916a330f5c718067a382659e7917b63407bdce74b020f8a454a4c67ac0748e",
+    "user_script_count": 0,
+    "native_ok": true,
+    "native": {
+      "clean_realm": true,
+      "getScreenCTM": true,
+      "getPointAtLength": true,
+      "getBoundingClientRect": true,
+      "getComputedStyle": true,
+      "JSON_stringify": true,
+      "querySelectorAll": true,
+      "Function_toString": true,
+      "toJSON_free": true,
+      "op_keys": [
+        "__defineGetter__",
+        "__defineSetter__",
+        "__lookupGetter__",
+        "__lookupSetter__",
+        "__proto__",
+        "constructor",
+        "hasOwnProperty",
+        "isPrototypeOf",
+        "propertyIsEnumerable",
+        "toLocaleString",
+        "toString",
+        "valueOf"
+      ],
+      "instance_hook_free": true
+    },
+    "links": [],
+    "marker_defs": {},
+    "sample_step": 8,
+    "user_script_count_mirror": 0,
+    "event_attr_count": 0,
+    "event_attr_count_mirror": 0
+  }
+}

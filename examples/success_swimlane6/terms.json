@@ -1,0 +1,10 @@
+{
+  "schema": "yb-paperflow-terms/1",
+  "terms": [
+    {"preferred": "P1", "forbidden": ["一级"], "required": true},
+    {"preferred": "租户", "forbidden": ["客户群"], "required": true},
+    {"preferred": "回滚", "forbidden": ["退回"], "required": true},
+    {"preferred": "灰度", "forbidden": ["小流量"], "required": true},
+    {"preferred": "复盘", "forbidden": ["总结"], "required": true}
+  ]
+}

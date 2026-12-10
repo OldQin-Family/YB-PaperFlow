@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Minicharts · 它怎么把一句话变成一张图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#FAF8F2}
+body{width:2400px;height:1700px;position:relative;overflow:hidden;
+  font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#191814;
+  padding:64px 120px;display:flex;flex-direction:column}
+.head h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:88px;font-weight:600;line-height:1.1}
+.head .tag{margin-top:24px;font-size:33px;color:#6B675B}
+.sec{font-size:38px;font-weight:600;margin:0 0 30px}
+.sec .no{font-family:"Noto Serif SC",serif;color:#A0432A;margin-right:18px}
+.sec .side{font-weight:400;font-size:28px;color:#6B675B;margin-left:22px}
+.row{display:flex;gap:0;align-items:stretch}
+.card{flex:1;background:#F3EFE3;border:1px solid #D8D2C2;border-radius:6px;
+  padding:36px 24px 32px;display:flex;flex-direction:column;position:relative}
+.card h3{font-size:29px;font-weight:600;margin-bottom:16px}
+.card p{font-size:23px;line-height:1.66;color:#3d3a33}
+.card p + p{margin-top:10px}
+.card .sub{font-size:20px;color:#6B675B;margin-top:auto;padding-top:24px}
+.arrow{width:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.arrow svg{width:38px;height:20px}
+.endline{display:flex;align-items:center;justify-content:center;margin-top:36px}
+.endline .step{background:#F3EFE3;border:1px solid #D8D2C2;border-radius:8px;padding:14px 30px;font-size:25px;color:#3d3a33}
+.endline .arr{width:44px;text-align:center;color:#8a8274;font-size:28px}
+.endline .final{border:2px solid #A0432A;color:#A0432A;font-family:Consolas,monospace;background:#FDFBF5}
+.soul{display:flex;gap:48px}
+.soul .cell{flex:1;border-left:6px solid #191814;padding:20px 0 20px 30px}
+.soul .cell b{display:block;font-family:"Noto Serif SC",serif;font-size:33px;font-weight:600;margin-bottom:16px}
+.soul .cell span{font-size:24px;line-height:1.62;color:#4a463d}
+.motto{margin:32px 0 0;border:2px solid #A0432A;border-radius:10px;padding:24px 40px;background:#FDFBF5;
+  font-family:"Noto Serif SC",serif;font-size:36px;color:#A0432A;text-align:center}
+.foot{display:flex;gap:24px;padding-top:0}
+.foot i{flex:1 1 auto;min-width:max-content;white-space:nowrap;font-style:normal;text-align:center;font-size:24px;
+  color:#A0432A;border:2px solid #A0432A;border-radius:999px;padding:16px 8px;background:#FDFBF5}
+.rule{height:1px;background:#DCD6C7;margin:36px 0 0}
+.note{margin-top:20px;font-size:23px;color:#6B675B}
+.gap{height:40px}
+</style>
+<style>.cell{color:inherit}.soul .cell{margin:0}</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>Minicharts · 它怎么把一句话变成一张图</h1>
+  <div class="tag">收数 → 定形 → 起稿 → 落笔 → 验收 —— 它不会一句话就出图</div>
+</div>
+
+<div class="sec" style="margin-top:36px"><span class="no">一</span>一条主线，六个停留点</div>
+<div class="row">
+  <div class="card">
+    <h3>① 收数</h3>
+    <p>先把数据写成一张小表：<br>标签、数值、单位。</p>
+    <p>CSV、xlsx、粘贴的单元格<br>一律用脚本读，<br>不靠眼睛抄。</p>
+    <div class="sub">先定数 · 再动手</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>② 选型</h3>
+    <p>按“要回答什么问题”选，<br>不按“题目是什么”选。</p>
+    <p>54 种里挑一种：占比、<br>比大小、看区间、看时间、<br>看分布、看流程、看关系。</p>
+    <div class="sub">问什么 · 画什么</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>③ 挑物</h3>
+    <p>从主题里找一件能装下<br>这个形状的实物：<br>钱是硬币堆，报名是<br>漏斗投信。</p>
+    <p>挑完还得一眼认得出<br>是什么图。</p>
+    <div class="sub">像实物 · 仍是图</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>④ 起稿</h3>
+    <p>先跑同类样例看一遍，<br>照它的布局、尺度、<br>细节量抄进自己的 js。</p>
+    <p>细节只能持平或更多。</p>
+    <div class="sub">先看样 · 再落笔</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>⑤ 落笔</h3>
+    <p>520×420 画布，四周留 14px；<br>每个数按一条说得清的<br>比例画；每个数据件包进<br>PT() 才点得动。</p>
+    <div class="sub">一个比例 · 说清</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>⑥ 验收</h3>
+    <p>build.py 合成一个自包含<br>HTML；check.py 用无头<br>Chrome 查报错、NaN、<br>无可点件、越界。</p>
+    <p>退出码 0，再人眼看两轮。</p>
+    <div class="sub">跑得过 · 才交</div>
+  </div>
+</div>
+
+<div class="endline">
+  <div class="step">一句话</div>
+  <div class="arr">→</div>
+  <div class="step">六个停留点</div>
+  <div class="arr">→</div>
+  <div class="step final">一张图</div>
+</div>
+
+<div class="sec" style="margin-top:40px"><span class="no">二</span>它的脾气</div>
+<div class="soul">
+  <div class="cell">
+    <b>它先按你的数画</b>
+    <span>原值一个字不改。把 1,240 四舍五入成“约 1,200 更好看”——它不干。</span>
+  </div>
+  <div class="cell">
+    <b>它要你点头</b>
+    <span>数是你编的，页脚必须写明。类别超过能装的上限，最小的并成 Other，还得说清并了谁。</span>
+  </div>
+  <div class="cell">
+    <b>它干脆不让</b>
+    <span>引擎四件不许改；不画人，只画人留下的东西；不许拿像素当比例。</span>
+  </div>
+</div>
+
+<div class="motto">它不会一句话就出图</div>
+
+<div class="sec" style="margin-top:32px"><span class="no">三</span>四条底线</div>
+<div class="foot">
+  <i>数字不改写成故事</i>
+  <i>一个比例说清楚</i>
+  <i>点得到才算画成</i>
+  <i>check 退出码 0 才算干净</i>
+</div>
+
+<div class="rule"></div>
+<div class="note">据 minicharts 的 SKILL.md 六步流程整理；文字为说明性表述，不替代 README 正文。</div>
+
+</body>
+</html>

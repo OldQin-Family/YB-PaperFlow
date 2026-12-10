@@ -1,0 +1,6 @@
+{
+  "entry_code": "E_PILL_WRAP",
+  "meaning": "入口码：胶囊行文字折行或行宽超出内容宽。这是这条坏件的身份证；gate 的 fails 原文（gate-report.json）才是闸的判词，两套口径都看，别把入口码当 fails 原文。",
+  "gate_expect_token": "有胶囊折行",
+  "gate_exit": 1
+}

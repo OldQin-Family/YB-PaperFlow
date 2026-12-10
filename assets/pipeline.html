@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- yb-paperflow 主线型 · 由 templates/mainline-cn.html 复制填空 · YB PaperFlow 0.9.2 · 七站单行
+     画布 2400×1700；正文 ≥28px 的设计约束，故七站单行、每行 ≤7 全角（卡内宽 222.9px ÷ 28px ≈ 7.9）
+     站号用次要墨色（不染红，避免"每站都红"）；强调红只给第 6 站 gate；题眼框属品牌红不占额度。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>YB PaperFlow · 七站产线流程图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#FAF8F2}
+body{width:2400px;height:1700px;position:relative;overflow:hidden;
+  font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#191814;
+  padding:80px 120px;display:flex;flex-direction:column}
+.head h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:88px;font-weight:600;line-height:1.1}
+.head .tag{margin-top:28px;font-size:33px;color:#6B675B}
+.sec{font-size:38px;font-weight:600;margin:0 0 76px}
+.sec .no{font-family:"Noto Serif SC",serif;color:#A0432A;margin-right:18px}
+.sec .side{font-weight:400;font-size:28px;color:#6B675B;margin-left:22px}
+.row{display:flex;gap:0;align-items:stretch}
+.card{flex:1;background:#F3EFE3;border:1px solid #D8D2C2;border-radius:6px;
+  padding:40px 24px 36px;display:flex;flex-direction:column;position:relative}
+.card .no{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;color:#6B675B;margin-bottom:12px}
+.card h3{font-size:29px;font-weight:600;margin-bottom:18px}
+.card p{font-size:28px;line-height:1.62;color:#3d3a33}
+.card p + p{margin-top:12px}
+.card.key{border:2px solid #A0432A;color:#A0432A}
+.card.key .no{color:#A0432A}
+.card.key h3{color:#A0432A}
+.arrow{width:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.arrow svg{width:38px;height:20px}
+.endline{display:flex;align-items:center;justify-content:center;margin-top:88px}
+.endline .step{background:#F3EFE3;border:1px solid #D8D2C2;border-radius:8px;padding:14px 30px;font-size:25px;color:#3d3a33}
+.endline .arr{width:44px;text-align:center;color:#8a8274;font-size:28px}
+.endline .final{border:2px solid #A0432A;color:#A0432A;font-family:Consolas,monospace;background:#FDFBF5}
+.motto{margin:80px 0 0;border:2px solid #A0432A;border-radius:10px;padding:26px 40px;background:#FDFBF5;
+  font-family:"Noto Serif SC","Songti SC",serif;font-size:36px;color:#A0432A;text-align:center}
+.foot{margin-top:auto;display:flex;gap:24px;padding-top:64px}
+.foot i{flex:1 1 auto;min-width:max-content;white-space:nowrap;font-style:normal;text-align:center;font-size:24px;
+  color:#A0432A;border:2px solid #A0432A;border-radius:999px;padding:16px 8px;background:#FDFBF5}
+.rule{height:1px;background:#DCD6C7;margin:76px 0 0}
+.note{margin-top:48px;font-size:23px;color:#6B675B}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>YB PaperFlow · 七站跑完一张图</h1>
+  <div class="tag">输入一份文字稿 → 本机出图与自查 → 交付指纹；不上传素材、不自动装依赖</div>
+</div>
+
+<div class="sec" style="margin-top:88px"><span class="no">一</span>一条产线，七站走通<span class="side">缺核心数据会停下问人，不自行编造</span></div>
+<div class="row">
+  <div class="card" data-node="st-source">
+    <div class="no">①</div>
+    <h3>源稿与确认</h3>
+    <p>项目事实</p>
+    <p>术语口径</p>
+    <p>确认来源</p>
+    <p>缺核心数据</p>
+    <p>先停下问人</p>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card" data-node="st-type">
+    <div class="no">②</div>
+    <h3>判型与素材计划</h3>
+    <p>三种图型</p>
+    <p>主线整机泳道</p>
+    <p>正文与指令</p>
+    <p>分拣不混排</p>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card" data-node="st-fill">
+    <div class="no">③</div>
+    <h3>填空 HTML</h3>
+    <p>六份母版</p>
+    <p>构件组合</p>
+    <p>中文手工断行</p>
+    <p>中英对另存</p>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card" data-node="st-probe">
+    <div class="no">④</div>
+    <h3>probe 量高</h3>
+    <p>自然高测三次</p>
+    <p>定画布与余量</p>
+    <p>超了先收间距</p>
+    <p>不许先缩字号</p>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card" data-node="st-render">
+    <div class="no">⑤</div>
+    <h3>render + pair</h3>
+    <p>Edge 无头渲图</p>
+    <p>HTML／PNG</p>
+    <p>pair 同盘同批</p>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card key" data-node="st-gate">
+    <div class="no">⑥</div>
+    <h3>gate 对拍</h3>
+    <p>可见 DOM</p>
+    <p>源稿术语冻稿</p>
+    <p>好件红件都验</p>
+    <p>全绿仍要人眼</p>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card" data-node="st-deliver">
+    <div class="no">⑦</div>
+    <h3>deliver 交付</h3>
+    <p>指纹与校验和</p>
+    <p>report --verify</p>
+    <p>发布动作归人</p>
+  </div>
+</div>
+
+<div class="endline">
+  <div class="step">一份写好的文字稿</div>
+  <div class="arr">→</div>
+  <div class="step">单文件 HTML ＋ 指纹</div>
+  <div class="arr">→</div>
+  <div class="step final">2400×1700 成品 PNG</div>
+</div>
+
+<div class="motto">不是一串提示词，而是一条可复跑的产线。</div>
+
+<div class="foot">
+  <i>母版 6 份</i>
+  <i>画布 2400×1700</i>
+  <i>闸逐项记账</i>
+  <i>交付可复核</i>
+</div>
+
+<div class="rule"></div>
+<div class="note">图据 YB PaperFlow 0.9.2 当前版本口径绘制；图上文字为说明性表述，不替代 README 正文。事实与发布归人；产线技术判断与检查报账由 AI 团队执行。</div>
+
+</body>
+</html>

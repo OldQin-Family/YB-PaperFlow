@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- ══════════════════════════════════════════════════════════════════
+ yb-paperflow 母版 · 泳道型（≥3 个角色且"并行"是真信息时才用）
+ 画布 2400×1700；基线：4 道 × 4 列、卡内三行字 → 填完 probe 实测；空壳 1390（余量 310）
+ 用法：
+   1) 复制本文件改名 <proj>-flow-cn-<topic>-v<批次>.html，**别改本母版**；
+   2) 全文搜 TODO；角色 3~5 条、阶段 4~6 列，再多就分图；
+   3) **两处必须同宽**：`.phase{padding-left:210px}` 的 210 == `.lane .who` 的 width，
+      改一处必改另一处，否则表头与列错位＝整张白画；
+   4) **无事可做的格子留白**（用 <span class="none">—</span> 或直接空着），
+      填假动作是泳道最常见的谎；
+   5) 强调红只给"卡住全局的那一步"（`.act.key`），别每条道都上色；
+   6) probe → gate --canvas=2400x1700 --pair <png>.pair.json；加到 6 道或卡内四行先 probe 再决定收哪档间距。
+   7) 跨道交接、往回走、并行不要手工绝对定位；标准连接构件的结构、样式与代码示例见 components.md 第 8 节，连接坐标由后续 link 命令自动布线，勿手量坐标。
+ 卡已带 data-node="node-N" 占位：复制后必须改成业务语义名（全图唯一），.src 的 data-quote-for 填同名；不引用/不布线可保留占位。
+ 判型提醒：只是交接顺序、没有真并行 → 回主线型母版，别硬上泳道。
+ 空壳实测（2026-11-22）：自然高 1390，画布 1700，余量 310——**TODO 占位文案比真文案短，
+ 空壳余量大是正常的**，填完真文案必须重跑 probe，按 §4 收间距到余量 ≤100。
+ 本母版已用掉两处强调红：阶段表头 `.ph.hot` ＋ 卡全局那一步 `.act.key`，**到 1~2 处上限**，
+ 再加第三处就超命门（题眼框与胶囊描边属品牌／收口红，不占额度）。
+══════════════════════════════════════════════════════════════════ -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>TODO 项目名 · 泳道流程图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#FAF8F2}
+body{width:2400px;height:1700px;position:relative;overflow:hidden;
+  font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#191814;
+  padding:80px 120px;display:flex;flex-direction:column}
+.head h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:88px;font-weight:600;line-height:1.1}
+.head .tag{margin-top:24px;font-size:33px;color:#6B675B}
+.sec{font-size:38px;font-weight:600;margin:0 0 40px}
+.sec .no{font-family:"Noto Serif SC",serif;color:#A0432A;margin-right:18px}
+.sec .side{font-weight:400;font-size:28px;color:#6B675B;margin-left:22px}
+.phase{display:flex;margin:0 0 14px;padding-left:210px}
+.phase .ph{flex:1;text-align:center;font-size:26px;color:#6B675B;letter-spacing:.03em}
+.phase .ph .n{font-family:"Noto Serif SC",serif;color:#191814;margin-right:10px}
+.phase .ph.hot{color:#A0432A;font-weight:600}
+.lanes{position:relative;border:1px solid #D8D2C2;border-radius:8px;overflow:hidden}
+.lane{display:flex;border-top:1px solid #DCD6C7}
+.lane:first-child{border-top:none}
+.lane .who{width:210px;flex:none;background:#EDE7D8;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:"Noto Serif SC",serif;font-size:29px;color:#191814;border-right:1px solid #D8D2C2;padding:14px;text-align:center}
+.lane .who small{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:19px;color:#6B675B;margin-top:8px}
+.lane .cells{flex:1;display:flex}
+.lcell{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 14px;border-left:1px dashed #DCD6C7}
+.lcell:first-child{border-left:none}
+.act{background:#F3EFE3;border:1px solid #D8D2C2;border-radius:6px;padding:12px 16px;
+  font-size:23px;line-height:1.5;color:#3d3a33;text-align:center}
+.act b{display:block;font-size:24px;color:#191814;font-weight:600;margin-bottom:4px}
+.act.stop{border:2px solid #191814}
+.act.key{border:2px solid #A0432A;color:#A0432A;font-weight:600}
+.act.key b{color:#A0432A}
+.lcell .none{color:#C9C3B4;font-size:22px}
+/* 连接构件（components §8.1，母版已内置，需要时只复制 HTML 结构） */
+.swim-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.swim-link path{fill:none;stroke:#191814;stroke-width:3}
+.swim-link[data-kind="back"] path{stroke-dasharray:10 8}
+.swim-link[data-kind="handoff"] path{stroke:#8a8274}
+/* 终点条（components §7） */
+.endline{display:flex;align-items:center;justify-content:center;margin-top:56px}
+.endline .step{background:#F3EFE3;border:1px solid #D8D2C2;border-radius:8px;padding:14px 30px;font-size:25px;color:#3d3a33}
+.endline .arr{width:44px;text-align:center;color:#8a8274;font-size:28px}
+.endline .final{border:2px solid #A0432A;color:#A0432A;font-family:Consolas,monospace;background:#FDFBF5}
+.motto{margin:44px 0 0;border:2px solid #A0432A;border-radius:10px;padding:24px 40px;background:#FDFBF5;
+  font-family:"Noto Serif SC",serif;font-size:36px;color:#A0432A;text-align:center}
+.foot{margin-top:auto;display:flex;gap:24px;padding-top:44px}
+.foot i{flex:1 1 auto;min-width:max-content;white-space:nowrap;font-style:normal;text-align:center;font-size:24px;
+  color:#A0432A;border:2px solid #A0432A;border-radius:999px;padding:16px 8px;background:#FDFBF5}
+.rule{height:1px;background:#DCD6C7;margin:44px 0 0}
+.note{margin-top:20px;font-size:23px;color:#6B675B}
+/* 对拍正文块 .src：仅 gate --draft 用，规格见 components §12；不用就删 */
+.src{margin-top:28px;padding-top:18px;border-top:1px solid #DCD6C7;font-size:20px;line-height:1.45;color:#6B675B}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>TODO 项目名 · 谁在什么时候做什么</h1>
+  <div class="tag">TODO 几条轨道、几个阶段；TODO 一句「并行」为什么是真信息</div>
+</div>
+
+<div class="sec" style="margin-top:56px"><span class="no">一</span>TODO 泳道标题<span class="side">TODO 一句范围说明</span></div>
+
+<div class="phase">
+  <div class="ph"><span class="n">一</span>TODO 阶段</div>
+  <div class="ph"><span class="n">二</span>TODO 阶段</div>
+  <div class="ph hot"><span class="n">三</span>TODO 卡全局的阶段</div>
+  <div class="ph"><span class="n">四</span>TODO 阶段</div>
+</div>
+
+<div class="lanes">
+  <div class="lane">
+    <div class="who">TODO 角色<small>TODO 一句职责</small></div>
+    <div class="cells">
+      <div class="lcell"><div class="act" data-node="node-1"><b>TODO 动作</b>TODO 一句</div></div>
+      <div class="lcell"><span class="none">—</span></div>
+      <div class="lcell"><div class="act key" data-node="node-2"><b>TODO 卡住全局的那一步</b>TODO 为什么卡</div></div>
+      <div class="lcell"><span class="none">—</span></div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="who">TODO 角色<small>TODO 一句职责</small></div>
+    <div class="cells">
+      <div class="lcell"><span class="none">—</span></div>
+      <div class="lcell"><div class="act" data-node="node-3"><b>TODO 动作</b>TODO 一句</div></div>
+      <div class="lcell"><div class="act stop" data-node="node-4"><b>TODO 停下等人</b>TODO 等什么</div></div>
+      <div class="lcell"><div class="act" data-node="node-5"><b>TODO 动作</b>TODO 一句</div></div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="who">TODO 角色<small>TODO 一句职责</small></div>
+    <div class="cells">
+      <div class="lcell"><div class="act" data-node="node-6"><b>TODO 动作</b>TODO 一句</div></div>
+      <div class="lcell"><div class="act" data-node="node-7"><b>TODO 动作</b>TODO 一句</div></div>
+      <div class="lcell"><span class="none">—</span></div>
+      <div class="lcell"><div class="act" data-node="node-8"><b>TODO 动作</b>TODO 一句</div></div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="who">TODO 角色<small>TODO 一句职责</small></div>
+    <div class="cells">
+      <div class="lcell"><span class="none">—</span></div>
+      <div class="lcell"><div class="act" data-node="node-9"><b>TODO 动作</b>TODO 一句</div></div>
+      <div class="lcell"><div class="act" data-node="node-10"><b>TODO 动作</b>TODO 一句</div></div>
+      <div class="lcell"><span class="none">—</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="motto">TODO 题眼金句——这张图里谁的哪一步说了算。</div>
+
+<div class="foot">
+  <i>TODO 要点一</i>
+  <i>TODO 要点二</i>
+  <i>TODO 要点三</i>
+</div>
+
+<div class="rule"></div>
+<div class="note">图据 TODO 项目 vTODO 流程口径绘制；图上文字为说明性表述，不替代正文。</div>
+
+</body>
+</html>

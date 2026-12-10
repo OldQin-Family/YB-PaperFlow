@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- 据 templates/swimlane-cn.html 填成：4 道 × 6 列（22 卡 2 空格），两条同列向下 handoff 由 link 布线。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一次线上故障 · 谁在什么时候做什么</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#FAF8F2}
+body{width:2400px;height:1700px;position:relative;overflow:hidden;
+  font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#191814;
+  padding:80px 120px;display:flex;flex-direction:column}
+.head h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:88px;font-weight:600;line-height:1.1}
+.head .tag{margin-top:24px;font-size:33px;color:#6B675B}
+.sec{font-size:38px;font-weight:600;margin:0 0 40px}
+.sec .no{font-family:"Noto Serif SC",serif;color:#A0432A;margin-right:18px}
+.sec .side{font-weight:400;font-size:28px;color:#6B675B;margin-left:22px}
+.phase{display:flex;margin:0 0 14px;padding-left:210px}
+.phase .ph{flex:1;text-align:center;font-size:26px;color:#6B675B;letter-spacing:.03em}
+.phase .ph .n{font-family:"Noto Serif SC",serif;color:#191814;margin-right:10px}
+.phase .ph.hot{color:#A0432A;font-weight:600}
+.lanes{position:relative;border:1px solid #D8D2C2;border-radius:8px;overflow:hidden}
+.lane{display:flex;border-top:1px solid #DCD6C7}
+.lane:first-child{border-top:none}
+.lane .who{width:210px;flex:none;background:#EDE7D8;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:"Noto Serif SC",serif;font-size:29px;color:#191814;border-right:1px solid #D8D2C2;padding:14px;text-align:center}
+.lane .who small{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:19px;color:#6B675B;margin-top:8px}
+.lane .cells{flex:1;display:flex}
+.lcell{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 14px;border-left:1px dashed #DCD6C7}
+.lcell:first-child{border-left:none}
+.act{background:#F3EFE3;border:1px solid #D8D2C2;border-radius:6px;padding:12px 16px;
+  font-size:23px;line-height:1.5;color:#3d3a33;text-align:center}
+.act b{display:block;font-size:24px;color:#191814;font-weight:600;margin-bottom:4px}
+.act.stop{border:2px solid #191814}
+.act.key{border:2px solid #A0432A;color:#A0432A;font-weight:600}
+.act.key b{color:#A0432A}
+.lcell .none{color:#C9C3B4;font-size:22px}
+.swim-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.swim-link path{fill:none;stroke:#191814;stroke-width:3}
+.swim-link[data-kind="back"] path{stroke-dasharray:10 8}
+.swim-link[data-kind="handoff"] path{stroke:#8a8274}
+.motto{margin:44px 0 0;border:2px solid #A0432A;border-radius:10px;padding:24px 40px;background:#FDFBF5;
+  font-family:"Noto Serif SC",serif;font-size:36px;color:#A0432A;text-align:center}
+.foot{margin-top:auto;display:flex;gap:24px;padding-top:44px}
+.foot i{flex:1 1 auto;min-width:max-content;white-space:nowrap;font-style:normal;text-align:center;font-size:24px;
+  color:#A0432A;border:2px solid #A0432A;border-radius:999px;padding:16px 8px;background:#FDFBF5}
+.rule{height:1px;background:#DCD6C7;margin:44px 0 0}
+.note{margin-top:20px;font-size:23px;color:#6B675B}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>一次线上故障 · 谁在什么时候做什么</h1>
+  <div class="tag">四个角色、六个阶段；回滚不是失败，是止损</div>
+</div>
+
+<div class="sec" style="margin-top:56px"><span class="no">一</span>一次线上故障的处置<span class="side">从告警到复盘，谁在哪个阶段做什么</span></div>
+
+<div class="phase">
+  <div class="ph"><span class="n">一</span>告警</div>
+  <div class="ph"><span class="n">二</span>定级</div>
+  <div class="ph hot"><span class="n">三</span>止血</div>
+  <div class="ph"><span class="n">四</span>修复</div>
+  <div class="ph"><span class="n">五</span>验证</div>
+  <div class="ph"><span class="n">六</span>复盘</div>
+</div>
+
+<div class="lanes">
+  <div class="lane">
+    <div class="who">值班工程师<small>第一响应与守监控</small></div>
+    <div class="cells">
+      <div class="lcell"><div class="act" data-node="onc-alert"><b>看板红了</b>5 分钟确认真伪</div></div>
+      <div class="lcell"><div class="act" data-node="onc-triage"><b>拉群同步</b>按影响面初判</div></div>
+      <div class="lcell"><div class="act" data-node="onc-mitigate"><b>切流备机</b>先恢复再定位</div></div>
+      <div class="lcell"><span class="none">—</span></div>
+      <div class="lcell"><div class="act" data-node="onc-watch"><b>守监控</b>盯错误率回落</div></div>
+      <div class="lcell"><div class="act" data-node="onc-review"><b>交时间线</b>谁先发现、<br>谁拍的板<br>&nbsp;</div></div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="who">后端开发<small>模块 owner 与修复</small></div>
+    <div class="cells">
+      <div class="lcell"><div class="act" data-node="dev-alert"><b>收到告警</b>先翻最近变更</div></div>
+      <div class="lcell"><div class="act" data-node="dev-triage"><b>认领模块</b>新发布是最大嫌疑</div></div>
+      <div class="lcell"><div class="act key" data-node="dev-rollback"><b>回滚上一版</b>3 分钟内完成</div></div>
+      <div class="lcell"><div class="act" data-node="dev-fix"><b>定位空指针</b>补判空再发</div></div>
+      <div class="lcell"><div class="act" data-node="dev-watch"><b>看灰度指标</b>错误率归零</div></div>
+      <div class="lcell"><div class="act" data-node="dev-review"><b>写根因</b>为什么测试<br>没拦住<br>&nbsp;</div></div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="who">测试工程师<small>质量闸与回归</small></div>
+    <div class="cells">
+      <div class="lcell"><span class="none">—</span></div>
+      <div class="lcell"><div class="act" data-node="qa-triage"><b>评估影响面</b>列出受影响租户</div></div>
+      <div class="lcell"><div class="act" data-node="qa-mitigate"><b>备验证环境</b>与备机同版本</div></div>
+      <div class="lcell"><div class="act" data-node="qa-fix"><b>写复现用例</b>故障变用例</div></div>
+      <div class="lcell"><div class="act" data-node="qa-watch"><b>跑全量回归</b>重点过<br>支付链路<br>&nbsp;</div></div>
+      <div class="lcell"><div class="act" data-node="qa-review"><b>补用例</b>漏测点进回归集</div></div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="who">值班负责人<small>定级、授权与对外</small></div>
+    <div class="cells">
+      <div class="lcell"><div class="act" data-node="ic-alert"><b>接告警电话</b>确认不是误报</div></div>
+      <div class="lcell"><div class="act" data-node="ic-triage"><b>拍板 P1</b>同步客户成功</div></div>
+      <div class="lcell"><div class="act" data-node="ic-approve"><b>授权回滚</b>不等完美方案</div></div>
+      <div class="lcell"><div class="act" data-node="ic-fix"><b>协调资源</b>拉 DBA 进场</div></div>
+      <div class="lcell"><div class="act stop" data-node="ic-signoff"><b>签开放行</b>指标达标才恢复</div></div>
+      <div class="lcell"><div class="act" data-node="ic-review"><b>定改进项</b>每条有主责<br>与日期<br>&nbsp;</div></div>
+    </div>
+  </div>
+  <svg class="swim-links" aria-hidden="true" data-link-count="2">
+    <defs>
+      <marker id="linkMarker" viewBox="0 0 12 12" refX="10" refY="6"
+              markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+        <path d="M1 1L11 6L1 11" fill="none" stroke="#191814" stroke-width="2"/>
+      </marker>
+    </defs>
+    <g class="swim-link" data-from="dev-rollback" data-to="ic-approve" data-kind="handoff" data-link-sig="8c051543"><path d="M 1107.6 292.2 L 1184.5 292.2 L 1184.5 681.2 L 1108.6 681.2" fill="none" marker-end="url(#linkMarker)"/></g>
+    <g class="swim-link" data-from="onc-watch" data-to="ic-signoff" data-kind="handoff" data-link-sig="c2bd576e"><path d="M 1758.3 97.7 L 1834.2 97.7 L 1834.2 681.2 L 1770.8 681.2" fill="none" marker-end="url(#linkMarker)"/></g>
+  </svg>
+</div>
+
+<div class="motto">止血快一步，复盘深一层。</div>
+
+<div class="foot">
+  <i>先止血，再定位</i>
+  <i>回滚不丢人，拖才丢人</i>
+  <i>每条改进项有主责</i>
+</div>
+
+<div class="rule"></div>
+<div class="note">图据演示故障复盘流程绘制；图上文字为说明性表述，不替代正文。</div>
+
+</body>
+</html>

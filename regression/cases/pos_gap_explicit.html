@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- ══════════════════════════════════════════════════════════════════
+ yb-paperflow 回归正样本 · S03 单段空白判据（168 单）
+ 派生：templates/mainline-cn.html（风格 token 未动，结构精简）。
+ 唯一判据特征：body 顶层 rule→note 显式 margin-top:130px（>100 超限段距）。
+ slack 口径（合成件同参数）：画布 2400x1000、目标 natural≈970、slack≈30
+ ≤100——slack 闸不红，证明 gap.max 判据独立生效。
+ 用法：render 免 --template（画布非 TEMPLATE_CANVAS 值）：
+   py -B paperflow.py probe 本文件 --canvas=2400x1000
+   py -B paperflow.py render 本文件 <png> --canvas=2400x1000
+   py -B paperflow.py gate <png> 本文件 --lang=cn --canvas=2400x1000
+   （无 --pair：pair_required 是预期内额外 fail，判据闸照跑——155 范式）
+═══════════════════════════════════════════════════════════════════ -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>S03 正样本 · 单段空白（显式 130px）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#FAF8F2}
+body{width:2400px;height:1000px;position:relative;overflow:hidden;
+  font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#191814;
+  padding:80px 120px;display:flex;flex-direction:column}
+.head h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:88px;font-weight:600;line-height:1.1}
+.head .tag{margin-top:24px;font-size:33px;color:#6B675B}
+.sec{font-size:38px;font-weight:600;margin:0 0 28px}
+.sec .no{font-family:"Noto Serif SC",serif;color:#A0432A;margin-right:18px}
+.sec .side{font-weight:400;font-size:28px;color:#6B675B;margin-left:22px}
+.row{display:flex;gap:0;align-items:stretch}
+.card{flex:1;background:#F3EFE3;border:1px solid #D8D2C2;border-radius:6px;
+  padding:30px 24px 26px;display:flex;flex-direction:column;position:relative}
+.card h3{font-size:29px;font-weight:600;margin-bottom:16px}
+.card p{font-size:23px;line-height:1.66;color:#3d3a33}
+.card p + p{margin-top:10px}
+.card .sub{font-size:20px;color:#6B675B;margin-top:auto;padding-top:24px}
+.arrow{width:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.arrow svg{width:38px;height:20px}
+.motto{margin:12px 0 0;border:2px solid #A0432A;border-radius:10px;padding:24px 40px;background:#FDFBF5;
+  font-family:"Noto Serif SC",serif;font-size:36px;color:#A0432A;text-align:center}
+.foot{display:flex;gap:24px;padding-top:0}
+.foot i{flex:1 1 auto;min-width:max-content;white-space:nowrap;font-style:normal;text-align:center;font-size:24px;
+  color:#A0432A;border:2px solid #A0432A;border-radius:999px;padding:16px 8px;background:#FDFBF5}
+.rule{height:1px;background:#DCD6C7;margin:44px 0 0}
+.note{margin-top:20px;font-size:23px;color:#6B675B}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>单段空白正样本 · 一句话讲清这张图</h1>
+</div>
+
+<div class="sec" style="margin-top:36px"><span class="no">一</span>一条主线，三站走通</div>
+<div class="row">
+  <div class="card">
+    <h3>① 收稿</h3>
+    <p>先把文字稿从头读到尾，数字与站点边界都抄进表。</p>
+    <div class="sub">先读 · 后问</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>② 成稿</h3>
+    <p>按文字稿排行逐张排卡，每行最多十一个全角字。</p>
+    <div class="sub">先排 · 后钉</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>③ 验收</h3>
+    <p>先量自然高再渲图落盘，画布余量留在一百以内。</p>
+    <div class="sub">先闸 · 后眼</div>
+  </div>
+</div>
+
+<div class="motto">三个停留点走完，才交人看</div>
+
+<div class="foot">
+  <i>数字不改写成故事</i>
+  <i>站名对得上卡数</i>
+  <i>每行只留十一字</i>
+  <i>闸过才算干净</i>
+</div>
+
+<div class="rule"></div>
+<div class="note" style="margin-top:130px">图据 S03 单段空白判据正样本口径绘制；文字为说明性表述。</div>
+
+</body>
+</html>

@@ -1,0 +1,438 @@
+{
+  "schema": "yb-paperflow-gate/2",
+  "ok": true,
+  "png_bytes": 272971,
+  "png_sha256_16": "d10fabf754f902ef",
+  "html_bytes": 6287,
+  "html_sha256_16": "bb1f8852f60ab7d7",
+  "natural_height": 1638,
+  "natural_source": "probe",
+  "slack_max": 100,
+  "max_gap": 88.0,
+  "max_gap_ok": true,
+  "threshold": 100,
+  "pair_natural_height": 1638,
+  "natural_delta": 0,
+  "probe": {
+    "samples": [
+      1638,
+      1638,
+      1638
+    ],
+    "variance": 0
+  },
+  "inputs": {
+    "html": {
+      "path": "pipeline.html",
+      "sha256": "bb1f8852f60ab7d76637a8f6159aacc05dc437e321706e0115ccee6fa3d9ae64",
+      "bytes": 6287
+    },
+    "png": {
+      "path": "pipeline.png",
+      "sha256": "d10fabf754f902ef8756fd096d94e046d2accfaeb4338bd7e3a81330c11a9347",
+      "bytes": 272971
+    },
+    "pair": {
+      "path": "pipeline.png.pair.json",
+      "sha256": "6a48a13994e7d18c8b6f5d07196641bdc26090ec44a4d1501ced8098bb69fe55",
+      "bytes": 505
+    }
+  },
+  "checks_run": 41,
+  "checks_passed": 41,
+  "checks_failed": 0,
+  "checks_skipped": [
+    "draft",
+    "draft-lock",
+    "terms",
+    "lang.cjk"
+  ],
+  "checks": [
+    {
+      "name": "lang.valid",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "dom.snapshot",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "png.decode",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.read",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.type",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.schema",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.package_version",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.template",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.dict",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.path_relative",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.path_basename",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.path_realpath",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.sha256_16",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.html.bytes",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.dict",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.path_relative",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.path_basename",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.path_realpath",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.sha256_16",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.png.bytes",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.canvas.dict",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.canvas.positive",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "png.dims",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.canvas.equals_png",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "template.canvas.equals_png",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "cli.canvas.parse",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.canvas.equals_cli",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "template.canvas.equals_cli",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pair.lang",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "draft",
+      "status": "skip",
+      "executed": false,
+      "required": false,
+      "message": "未传 --draft（文字稿未对拍）"
+    },
+    {
+      "name": "draft-lock",
+      "status": "skip",
+      "executed": false,
+      "required": false,
+      "message": "未传 --draft-lock（文字稿冻结未核）"
+    },
+    {
+      "name": "terms",
+      "status": "skip",
+      "executed": false,
+      "required": false,
+      "message": "未传 --terms（术语锁定未核）"
+    },
+    {
+      "name": "html.control_chars",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "lang.cjk",
+      "status": "skip",
+      "executed": false,
+      "required": false,
+      "message": "lang=cn 不裁汉字（只报数）"
+    },
+    {
+      "name": "html.straight_quotes",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "css.class_dupes",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "canvas.dims",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "probe.natural",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "slack",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "gap.max",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pill.structure",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pixel.ring",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pill.count",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pill.lines",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    },
+    {
+      "name": "pill.row_width",
+      "status": "pass",
+      "executed": true,
+      "message": null
+    }
+  ],
+  "checked_lang": "cn",
+  "template": "mainline-cn",
+  "coverage": {
+    "row_step_px": 2,
+    "col_step_px": 4,
+    "red_tolerance": [
+      30,
+      18,
+      14
+    ],
+    "red_b_min": 28,
+    "line_group_gap_px": 10
+  },
+  "not_checked": [
+    "术语跨张一致",
+    "字形美观",
+    "语义是否答对问题",
+    "红笔花不花"
+  ],
+  "edge_version": "158.0.4370.61",
+  "visible_text_sha256": "00d6c631c71f54ef3da239bd9a49ec448a4c77317f3666ec073fe7e1f6fe2b55",
+  "visible_text_chars": 417,
+  "dom_snapshot_edge_version": "158.0.4370.61",
+  "dom_snapshot_error": null,
+  "visible_text_precheck": {
+    "chars": 417,
+    "precheck_only": true
+  },
+  "pill": {
+    "source": "dom",
+    "count": 4,
+    "lines": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "row_width": 2160,
+    "body_width": 2160,
+    "x": 120,
+    "text_x": 316.9,
+    "text_width": 1766.1
+  },
+  "workdir": "<workdir>",
+  "package_version": "0.9.2",
+  "draft": null,
+  "draft_lock": null,
+  "terms": null,
+  "pair": "<path>/pipeline.png.pair.json",
+  "fails": [],
+  "notes": [
+    "可见 DOM 快照：内容字 417，VT sha256=00d6c631c71f54ef（两次一致）",
+    "正文汉字 300 处（可见 DOM，参考）",
+    "自然高由稳定 probe 现量（samples=[1638, 1638, 1638] variance=0）",
+    "pair 记录自然高 1638；现量 1638；差值 +0",
+    "自然高 1638",
+    "余量 62px（≤100 合格）",
+    "单段空白最大 88.0px（≤100 合格）",
+    "红色横带 5 段（含节号／描边／motto 框／胶囊边；只报跨度与块数，不裁定。强调红处数须人判，不能拿段数比「≤2 处」）：y572-596 跨x1693–x1840/1块; y810-820 跨x222–x1877/3块; y1040-1058 跨x1102–x1676/4块; y1202-1234 跨x867–x1512/1块; y1396-1462 跨x120–x2279/1块",
+    "胶囊 DOM：HTML .foot 1 块／<i> 4（合计 4 颗）；DOM 4 颗／行数 [1, 1, 1, 1]／行宽 2160px／内容宽 2160px",
+    "本闸覆盖面自报：行/列按 2px/4px 采样，小面积红（节号、单标点）可能低于阈值不计入；判红只认 #A0432A±(30,18,14) 且 b≥28；行组间隔 10px；**不看**：术语跨张一致、字形美观、语义是否答对问题——那三条归人。"
+  ],
+  "next": [
+    "# 在产物目录执行；若在包根执行，请把 html/png/附件路径改为相对包根",
+    "py -B paperflow.py deliver 'pipeline.html' 'pipeline.png' '<gate-report.json>' --to '<交付目录>' --name '<slug>'"
+  ],
+  "quote_map": [],
+  "link_source": {
+    "caps": [
+      "vt",
+      "foot",
+      "geom",
+      "gap",
+      "vis",
+      "link"
+    ],
+    "probe_js_sha": "2e916a330f5c718067a382659e7917b63407bdce74b020f8a454a4c67ac0748e",
+    "user_script_count": 0,
+    "native_ok": true,
+    "native": {
+      "clean_realm": true,
+      "getScreenCTM": true,
+      "getPointAtLength": true,
+      "getBoundingClientRect": true,
+      "getComputedStyle": true,
+      "JSON_stringify": true,
+      "querySelectorAll": true,
+      "Function_toString": true,
+      "toJSON_free": true,
+      "op_keys": [
+        "__defineGetter__",
+        "__defineSetter__",
+        "__lookupGetter__",
+        "__lookupSetter__",
+        "__proto__",
+        "constructor",
+        "hasOwnProperty",
+        "isPrototypeOf",
+        "propertyIsEnumerable",
+        "toLocaleString",
+        "toString",
+        "valueOf"
+      ],
+      "instance_hook_free": true
+    },
+    "links": [],
+    "marker_defs": {},
+    "sample_step": 8,
+    "user_script_count_mirror": 0,
+    "event_attr_count": 0,
+    "event_attr_count_mirror": 0
+  }
+}

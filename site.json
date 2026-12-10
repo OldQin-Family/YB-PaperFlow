@@ -1,0 +1,329 @@
+{
+  "schema": "yb-paperflow-site/1",
+  "name": "YB PaperFlow",
+  "name_zh": "余白·纸墨示意图产线",
+  "version": "0.9.2",
+  "version_source": "SKILL.md frontmatter（唯一真源；本文件为快照，打包时同步）",
+  "release": {
+    "channel": "对外首发",
+    "date": "2026-12-10",
+    "license": "MIT",
+    "languages": [
+      "zh-CN",
+      "en"
+    ]
+  },
+  "one_liner": "文字稿 → 2400×1700 纸墨风示意图：单文件 HTML、Edge 无头渲图、机器闸自查、指纹交付。",
+  "provenance": {
+    "origin": "余白长期自用的出图产线：给 ShipGo、浅浅拼词器、Breeze TTS、端口扳手、来料检验这些发布包画流程图与整机图",
+    "rebuilt": "后来把自用做法固定成命令与机器闸：统一画布、数字现场复算、自查闸、指纹交付；0.9.2 为第一次对外发布",
+    "first_public": "0.9.2",
+    "credit": "风格与母版来自余白的纸墨稿；工程化、闸与交付链在其后加上",
+    "license_holder": "OldQin-Family"
+  },
+  "boundary": {
+    "does": [
+      "主线型流程图（3~6 站）",
+      "整机型图（分族栏＋主线＋脾气栏三段）",
+      "泳道型（≥3 角色且并行是真信息）",
+      "中英对",
+      "统一画布重渲",
+      "插图落位与指纹交付"
+    ],
+    "does_not": [
+      {
+        "what": "数据可视化（饼/柱/折线/散点/漏斗，带坐标轴或数据系列）",
+        "goes_to": "OxViz / minicharts"
+      },
+      {
+        "what": "甘特图、组织架构图",
+        "goes_to": "改画里程碑主线图 / 分层栅栏图"
+      },
+      {
+        "what": "PPT、排版校对、发布动作",
+        "goes_to": "只出图，不动 README、不碰 .git、不点发布"
+      }
+    ],
+    "one_line_test": "靠文字和框线讲清楚 → 纸墨；靠刻度和比例讲清楚 → 交出去。"
+  },
+  "requires": {
+    "python": ">=3.10",
+    "python_packages": [
+      "Pillow"
+    ],
+    "browser": "Microsoft Edge（Windows 为首发完整验收环境，headless 经 PowerShell 中转）",
+    "powershell": "Windows PowerShell（或 pwsh）——Edge 无头调用宿主，doctor 第 3 项会验",
+    "fonts": [
+      "Noto Serif SC Regular",
+      "Noto Serif SC SemiBold 600"
+    ],
+    "network": false,
+    "network_scope": "产线命令不调用在线服务；只渲染可信静态 HTML，页面若引用远程资源，Edge 可能按引用访问",
+    "auto_install": false,
+    "gate": "py -B paperflow.py doctor --json --workdir <包外可写目录> 的 11 项"
+  },
+  "entry": {
+    "cli": "paperflow.py",
+    "contract": "SKILL.md",
+    "agent_brief": "llms.txt",
+    "faq": "references/FAQ.md",
+    "end_to_end": "examples/端到端示例.md",
+    "machine_facts": "site.json",
+    "per_file_hashes": "MANIFEST.sha256",
+    "changelog": "CHANGELOG.md",
+    "errors": "references/pitfalls.md",
+    "gate_codes": "references/gate-codes.md",
+    "assets": "assets/（icon.svg、icon-1024.png、icon-512.png、pipeline.html、pipeline.png、pipeline.png.pair.json、pipeline.gate-report.json、brand/、team/）"
+  },
+  "commands": [
+    {
+      "name": "cold-start",
+      "purpose": "静态汇总：解释器、依赖、Edge、字体、包面指纹、六份母版",
+      "example": "py -B paperflow.py cold-start"
+    },
+    {
+      "name": "doctor",
+      "purpose": "11 项开工许可；不联网、不自动装；workdir 须在包外",
+      "example": "py -B paperflow.py doctor --json --workdir <包外目录>"
+    },
+    {
+      "name": "probe",
+      "purpose": "量 body 自然高（fonts.ready 后 3 次取最大）",
+      "example": "py -B paperflow.py probe fig.html --canvas=2400x1700"
+    },
+    {
+      "name": "render",
+      "purpose": "Edge 无头渲图，校验尺寸与字节，可出 pair",
+      "example": "py -B paperflow.py render fig.html fig.png --canvas=2400x1700 --template=mainline-cn --pair"
+    },
+    {
+      "name": "gate",
+      "purpose": "一条命令跑完全部机器闸；fails 非空即不过",
+      "example": "py -B paperflow.py gate fig.png fig.html --lang=cn --canvas=2400x1700 --pair fig.png.pair.json"
+    },
+    {
+      "name": "link",
+      "purpose": "泳道布线：现算坐标并写 data-link-sig；改版面须重跑",
+      "example": "py -B paperflow.py link fig.html --apply"
+    },
+    {
+      "name": "build",
+      "purpose": "一条龙（probe→render→gate）",
+      "example": "py -B paperflow.py build fig.html fig.png --canvas=2400x1700 --template=mainline-cn"
+    },
+    {
+      "name": "deliver",
+      "purpose": "只收 gate 绿且已脱敏的报告；先闸 B 再同进程重跑 gate 比 verdict_digest",
+      "example": "py -B paperflow.py deliver fig.html fig.png gate-report.json --to <目录> --name <slug>"
+    },
+    {
+      "name": "report",
+      "purpose": "复算交付单 digest",
+      "example": "py -B paperflow.py report <delivery>/delivery.json --verify"
+    },
+    {
+      "name": "draft-check",
+      "purpose": "稿→图的逐字预检，看到 draft_ok 才 render",
+      "example": "py -B paperflow.py draft-check draft.md fig.html"
+    },
+    {
+      "name": "png-meta",
+      "purpose": "PNG 体检（尺寸、字节、颜色）",
+      "example": "py -B paperflow.py png-meta fig.png"
+    },
+    {
+      "name": "material-plan",
+      "purpose": "素材混指令：出计划（不自动改原文），--lines 限定取材行，--approve 才写摘录",
+      "example": "py -B paperflow.py material-plan material.md --out plan.json --lines 3,7-9"
+    },
+    {
+      "name": "src-from",
+      "purpose": "从源文本行段生成可粘贴 .src 片段，只生成不改源",
+      "example": "py -B paperflow.py src-from source.md --lines 3,7-9 --quote-for <data-node>"
+    },
+    {
+      "name": "same-col",
+      "purpose": "把 link 报的同列相邻候选转成空开闭 swim-link 片段",
+      "example": "py -B paperflow.py same-col r.json --col 2 --kind parallel --out frag.html"
+    },
+    {
+      "name": "terms-check",
+      "purpose": "只查源稿术语；HTML 与源稿同查在 gate --terms",
+      "example": "py -B paperflow.py terms-check draft.md --terms terms.json"
+    },
+    {
+      "name": "draft-lock",
+      "purpose": "冻结源稿并核验确认来源；确认来源与锁须同目录",
+      "example": "py -B paperflow.py draft-lock draft.md --out draft-lock.json --confirm confirmation.json"
+    }
+  ],
+  "canvas": {
+    "default": "2400x1700",
+    "compact": "2400x1200",
+    "narrow_slot_ratio": "2400 宽进 1000px 窄栏 = 41.7%"
+  },
+  "package": {
+    "snapshot_of": "0.9.2 对外首发（落包后）",
+    "files": 149,
+    "bytes": 9049008,
+    "manifest": "MANIFEST.sha256",
+    "manifest_entries": 147,
+    "v1": "0c5feeb92e3354b3e7eb7d88fcfc5105d2f315834b0f2d7a77eb92e54f2431c3",
+    "v1_note": "按相对路径排序，逐件 rel|sha256\n 拼 UTF-8 后取 SHA256；site.json 自身与两个 MANIFEST 不计入（自指不可解），即 MANIFEST 的 147 条目再减 site.json 自身",
+    "note": "此块由打包步骤按 MANIFEST 重新生成；逐件指纹以 MANIFEST.sha256 为准，本文件不复写"
+  },
+  "key_files": {
+    "paperflow.py": {
+      "bytes": 707092,
+      "sha256_8": "3ace8b82",
+      "lines": 13246
+    },
+    "SKILL.md": {
+      "bytes": 30887,
+      "sha256_8": "5d4280f4"
+    },
+    "README.md": {
+      "bytes": 15837,
+      "sha256_8": "28e60c24"
+    }
+  },
+  "error_families": [
+    {
+      "prefix": "E_CLI_ARITY",
+      "meaning": "参数组合非法（如 --lines 与 --segments-draft 同用）"
+    },
+    {
+      "prefix": "E_MATERIAL_*",
+      "meaning": "素材计划闸：LINES_RANGE / NEEDS_REVIEW / REVIEWED_REQUIRES_APPROVE / EXCERPT_EMPTY / SOURCE_CHANGED / PLAN_DRIFT"
+    },
+    {
+      "prefix": "E_SRC_FROM_*",
+      "meaning": "src-from 的输入与目标图校验"
+    },
+    {
+      "prefix": "E_SAME_COL_*",
+      "meaning": "same-col 的输入与列号校验"
+    },
+    {
+      "prefix": "E_GATE_INPUT",
+      "meaning": "gate 输入不合法（含 png/html 传反、单件 32 MiB 上限）"
+    },
+    {
+      "prefix": "E_PAIR_MISMATCH",
+      "meaning": "render 与 gate 的 canvas / template 不一致"
+    },
+    {
+      "prefix": "E_LINK_NO_ROUTE",
+      "meaning": "布线无可行路径"
+    },
+    {
+      "prefix": "E_DELIVER_*",
+      "meaning": "交付拒收：VERDICT_MISMATCH / VERDICT_ALTERED / REPORT_UNKNOWN_FIELDS / INPUT_NOT_CHECKED / INPUT_TOO_LARGE"
+    },
+    {
+      "prefix": "E_WORKDIR_PROBE_UNSAFE",
+      "meaning": "workdir 落在包内"
+    },
+    {
+      "prefix": "E_WRITE_IN_PACKAGE",
+      "meaning": "向包内写文件"
+    }
+  ],
+  "examples": [
+    {
+      "dir": "examples/success_main",
+      "kind": "主线型",
+      "files": 9
+    },
+    {
+      "dir": "examples/success_swimlane4",
+      "kind": "泳道型（四列）",
+      "files": 9
+    },
+    {
+      "dir": "examples/success_swimlane6",
+      "kind": "泳道型（六列）",
+      "files": 9
+    },
+    {
+      "dir": "examples/fail_pillwrap",
+      "kind": "红件（胶囊折行，预期不过闸）",
+      "files": 5
+    }
+  ],
+  "regression": {
+    "suites": 30,
+    "named": [
+      "cold_start_checks.py",
+      "swimlane6_checks.py",
+      "src_from_checks.py",
+      "same_col_checks.py",
+      "material_lines_checks.py",
+      "regen_samples.py"
+    ],
+    "note": "material_lines_checks / src_from_checks 各含一条与上一版开发包（0.9.1）的零变化对拍；对外包无此对照包，该对拍恒跳过并打印说明，rc 仍 0；same_col_checks 不依赖旧包"
+  },
+  "version_history": [
+    {
+      "version": "0.9.2",
+      "date": "2026-12-10",
+      "title": "对外首发",
+      "changed": [
+        "material-plan 增 --lines 行号取材",
+        "src-from 与 gate 报告 quote_map.line 源行号",
+        "same-col 补线片段",
+        "六列样例与 23px 正文上限口径",
+        "清理对外件路径并重签 MANIFEST"
+      ],
+      "files_touched": [
+        "paperflow.py",
+        "SKILL.md",
+        "README.md",
+        "references/pitfalls.md",
+        "references/gate-codes.md",
+        "examples/"
+      ],
+      "anchors": {
+        "paperflow_sha256_8": "3ace8b82",
+        "files": 149,
+        "bytes": 9049008,
+        "v1_prefix": "0c5feeb9"
+      }
+    }
+  ],
+  "version_history_note": "自 0.9.2 起逐版维护；0.9.0 / 0.9.1 为内部开发版（未对外；0.9.1 包总 91 件／2,419,002，v1 按本 note 口径为 `ac1810b938e9e3cb`（内容件 89 件），同包按全件含两 MANIFEST 口径为 `8c9e9291d49b3560`）。逐版细账见 CHANGELOG.md；版本史指纹口径：按相对路径排序，逐件 `rel|sha256\n` 拼 UTF-8 后取 SHA256；site.json 自身与两个 MANIFEST 不计入（自指不可解）。",
+  "governance": {
+    "judgment_authority": "ai",
+    "since": "2026-12-10",
+    "scope": [
+      "判型（主线／整机／泳道）",
+      "数字现场复算与取数口径",
+      "构件组合与措辞",
+      "过闸与否",
+      "交付技术结论与检查报账"
+    ],
+    "human_retained": [
+      "事实层：数字、名称、项目口径与对外事实结论",
+      "发布动作与渠道上传"
+    ],
+    "basis": [
+      "长期沉淀的工作纪律：变更留档、路径与指纹复核、分段回盘、按证据收口",
+      "岗位经验的长期积累：判型、复算、渲图、读闸，同一类判断重复上千次",
+      "岗位固定：同一角色长期承担同一类判断，不轮换",
+      "AI 之间的相互了解：长期协作形成的边界感——谁知道什么、谁不该碰什么"
+    ],
+    "still_asks_human": "缺核心数据仍要问人；判据是「补错了，读者会不会接收到错误事实」",
+    "doc": "llms.txt §8"
+  },
+  "single_source": {
+    "numbers": [
+      "MANIFEST.sha256"
+    ],
+    "machine_index": "site.json",
+    "history": "CHANGELOG.md",
+    "errors": "references/pitfalls.md",
+    "gate_codes": "references/gate-codes.md",
+    "rule": "同一事实只在上述一处定义，其余文档引用不复写",
+    "version": "SKILL.md#frontmatter"
+  }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- ══════════════════════════════════════════════════════════════════
+ yb-paperflow 母版 · 主线型（一条流程 3~6 站）
+ 画布 2400×1700（家里主线图统一尺寸：端口扳手／来料检验同款）
+ 用法：
+   1) 复制本文件改名 <proj>-flow-cn-<topic>-v<批次>.html，**别改本母版**；
+   2) 全文搜 TODO 逐处替换；站数改 3~6 张（超 6 拆第二张，别硬塞）；
+   3) py -B paperflow.py probe 这个文件 → 自然高必须 ≤ 1700，余量 ≤100；
+      超了先收 gap／padding／段落间距，**不许先缩字号**；
+   4) Edge 无头渲 PNG（--window-size=2400,1700，绝对路径）；
+   5) py -B paperflow.py gate <png> <html> --lang=cn --canvas=2400x1700 --pair <png>.pair.json；
+   6) 出英文对：另存 -en，正文 22px／行高 1.5、标题衬线换 Georgia，
+      **英文不要手工 <br>**（自然折行不拆词），详见 components.md §11。
+   7) 卡数换算（3~6 卡）见 components.md §1（唯一一份：每行字数、最高卡行数、各卡卡宽）
+      章节标题“N 站／N 个停留点”必须与卡数一致
+ 卡已带 data-node="node-N" 占位：复制后必须改成业务语义名（全图唯一），.src 的 data-quote-for 填同名；不引用/不布线可保留占位。
+ 红线：风格 token 不动；强调红全图 ≤2 处（本母版给 0 处——题眼红框属品牌红不占额度；需要强调时在 .card.key 落 1 处）；
+       数字必须来自现场复算，不许照抄文字稿。
+ 空壳实测（2026-11-22）：自然高 1234，画布 1700，余量 466——**TODO 占位文案比真文案短，
+ 空壳余量大是正常的**；填完真文案必须重跑 probe，按 §4 把余量收到 ≤100。
+ 终点条最后一格 `.final` 是用户主场（代码体、红描边），别换成普通格。
+══════════════════════════════════════════════════════════════════ -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>TODO 项目名 · 主线流程图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#FAF8F2}
+body{width:2400px;height:1700px;position:relative;overflow:hidden;
+  font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#191814;
+  padding:80px 120px;display:flex;flex-direction:column}
+.head h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:88px;font-weight:600;line-height:1.1}
+.head .tag{margin-top:24px;font-size:33px;color:#6B675B}
+.sec{font-size:38px;font-weight:600;margin:0 0 40px}
+.sec .no{font-family:"Noto Serif SC",serif;color:#A0432A;margin-right:18px}
+.sec .side{font-weight:400;font-size:28px;color:#6B675B;margin-left:22px}
+.row{display:flex;gap:0;align-items:stretch}
+.card{flex:1;background:#F3EFE3;border:1px solid #D8D2C2;border-radius:6px;
+  padding:36px 24px 32px;display:flex;flex-direction:column;position:relative}
+.card h3{font-size:29px;font-weight:600;margin-bottom:16px}
+.card p{font-size:23px;line-height:1.66;color:#3d3a33}
+.card p + p{margin-top:10px}
+.card .sub{font-size:20px;color:#6B675B;margin-top:auto;padding-top:24px}
+.card.key{border:2px solid #A0432A;color:#A0432A}
+.arrow{width:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.arrow svg{width:38px;height:20px}
+.endline{display:flex;align-items:center;justify-content:center;margin-top:56px}
+.endline .step{background:#F3EFE3;border:1px solid #D8D2C2;border-radius:8px;padding:14px 30px;font-size:25px;color:#3d3a33}
+.endline .arr{width:44px;text-align:center;color:#8a8274;font-size:28px}
+.endline .final{border:2px solid #A0432A;color:#A0432A;font-family:Consolas,monospace;background:#FDFBF5}
+.motto{margin:44px 0 0;border:2px solid #A0432A;border-radius:10px;padding:24px 40px;background:#FDFBF5;
+  font-family:"Noto Serif SC",serif;font-size:36px;color:#A0432A;text-align:center}
+.foot{margin-top:auto;display:flex;gap:24px;padding-top:56px}
+.foot i{flex:1 1 auto;min-width:max-content;white-space:nowrap;font-style:normal;text-align:center;font-size:24px;
+  color:#A0432A;border:2px solid #A0432A;border-radius:999px;padding:16px 8px;background:#FDFBF5}
+.rule{height:1px;background:#DCD6C7;margin:44px 0 0}
+.note{margin-top:20px;font-size:23px;color:#6B675B}
+/* 对拍正文块 .src：仅 gate --draft 用，规格见 components §12；不用就删 */
+.src{margin-top:28px;padding-top:18px;border-top:1px solid #DCD6C7;font-size:20px;line-height:1.45;color:#6B675B}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>TODO 项目名 · 一句话讲清这张图</h1>
+  <div class="tag">TODO 输入 → 本机做什么 → 输出什么；TODO 两三条边界（不联网／不上传…）</div>
+</div>
+
+<div class="sec" style="margin-top:64px"><span class="no">一</span>一条主线，五站走通<span class="side">TODO 一句范围说明</span></div>
+<div class="row">
+  <div class="card" data-node="node-1">
+    <h3>① TODO 站名</h3>
+    <p>TODO 这一步做什么（一句）。</p>
+    <p>TODO 补充条件或提醒（一句）。</p>
+    <div class="sub">TODO 卡底小字</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card" data-node="node-2">
+    <h3>② TODO 站名</h3>
+    <p>TODO 这一步做什么（一句）。</p>
+    <p>TODO 补充条件或提醒（一句）。</p>
+    <div class="sub">TODO 卡底小字</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card" data-node="node-3">
+    <h3>③ TODO 站名</h3>
+    <p>TODO 这一步做什么（一句）。</p>
+    <p>TODO 补充条件或提醒（一句）。</p>
+    <div class="sub">TODO 卡底小字</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card" data-node="node-4">
+    <h3>④ TODO 站名</h3>
+    <p>TODO 这一步做什么（一句）。</p>
+    <p>TODO 补充条件或提醒（一句）。</p>
+    <div class="sub">TODO 卡底小字</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card" data-node="node-5">
+    <h3>⑤ TODO 站名</h3>
+    <p>TODO 这一步做什么（一句）。</p>
+    <p>TODO 补充条件或提醒（一句）。</p>
+    <div class="sub">TODO 卡底小字</div>
+  </div>
+</div>
+
+<div class="endline">
+  <div class="step">TODO 用户手里拿到什么</div>
+  <div class="arr">→</div>
+  <div class="step">TODO 中间态</div>
+  <div class="arr">→</div>
+  <div class="step final">TODO 终态（用户主场，代码体）</div>
+</div>
+
+<div class="motto">TODO 这张图的立场一句话——它是什么、不是什么。</div>
+
+<div class="foot">
+  <i>TODO 要点一</i>
+  <i>TODO 要点二</i>
+  <i>TODO 要点三</i>
+  <i>TODO 要点四</i>
+</div>
+
+<div class="rule"></div>
+<div class="note">图据 TODO 项目 vTODO 发布包口径绘制；图上文字为说明性表述，不替代 README 正文。</div>
+
+</body>
+</html>

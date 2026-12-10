@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="YB PaperFlow">
+  <!-- YB PaperFlow 渠道图标母版 · 纸墨语言
+       核心意象：三张纸墨卡 ＋ 一条流程线 ＋ 一个品牌红关键节点
+       无文字、无字母、无外部资源
+       安全边距：左右各 11.8%（121px），上下各 23.1%（237px）——均 ≥10%
+         （首版左右只有 9.96%，是像素复核抓出来的：描边居中＋抗锯齿把最外像素又推出 0.4px）
+       viewBox 无固定宽高 → 1024／512／64 三档由同一母版缩出，SVG 与 PNG 视觉一致是构造保证
+       颜色只用家里纸墨 token：纸 #FAF8F2／卡 #F3EFE3／墨 #191814／品牌红 #A0432A -->
+
+  <rect x="0" y="0" width="1024" height="1024" fill="#FAF8F2"/>
+
+  <!-- 三张竖版纸卡：外框各 234×440（描边 10），外间隙 40，左右外沿 121／903 -->
+  <g fill="#F3EFE3" stroke="#191814" stroke-width="10" stroke-linejoin="round">
+    <rect x="126" y="242" width="224" height="430" rx="18"/>
+    <rect x="400" y="242" width="224" height="430" rx="18"/>
+    <rect x="674" y="242" width="224" height="430" rx="18"/>
+  </g>
+
+  <!-- 流程线：卡下横贯，末端箭头（线宽 14；64px 档约 0.9px 仍可见） -->
+  <line x1="128" y1="741" x2="862" y2="741" fill="none" stroke="#191814" stroke-width="14" stroke-linecap="round"/>
+  <path d="M862 713 L903 741 L862 769 Z" fill="#191814"/>
+
+  <!-- 三个节点落在流程线上：两端墨色，中间为品牌红关键节点（唯一红元素） -->
+  <circle cx="238" cy="741" r="30" fill="#191814"/>
+  <circle cx="512" cy="741" r="46" fill="#A0432A"/>
+  <circle cx="786" cy="741" r="30" fill="#191814"/>
+</svg>

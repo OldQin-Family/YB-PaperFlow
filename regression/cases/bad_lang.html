@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OxViz · How a Chart Is Made</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#FAF8F2}
+body{width:2400px;height:2160px;position:relative;overflow:hidden;
+  font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#191814;
+  padding:62px 120px 56px;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;gap:40px}
+.head .ht{flex:1}
+.head .mark{flex:none;width:184px;height:184px;color:#191814}
+.head h1{font-family:Georgia,"Noto Serif SC",serif;font-size:88px;font-weight:600;line-height:1.1}
+.head .tag{margin-top:24px;font-size:33px;color:#6B675B}
+.sec{font-size:38px;font-weight:600;margin:0 0 34px}
+.sec .no{font-family:Georgia,serif;color:#A0432A;margin-right:18px}
+.sec .side{font-weight:400;font-size:28px;color:#6B675B;margin-left:22px}
+
+/* ── Four families (left ink bar) ── */
+.fams{display:flex;gap:48px}
+.fam{flex:1;border-left:6px solid #191814;padding:20px 0 20px 30px;
+  hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.fam b{display:block;font-family:Georgia,serif;font-size:33px;font-weight:600;margin-bottom:16px}
+.fam span{display:block;font-size:23px;line-height:1.55;color:#4a463d}
+.fam span + span{margin-top:10px}
+.fam i{display:block;font-style:normal;font-size:20px;color:#6B675B;margin-top:14px}
+
+/* ── Main-line cards + arrows ── */
+.row{display:flex;gap:0;align-items:stretch}
+.card{flex:1;background:#F3EFE3;border:1px solid #D8D2C2;border-radius:6px;
+  padding:32px 22px 28px;display:flex;flex-direction:column;position:relative;
+  hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.card h3{font-size:29px;font-weight:600;margin-bottom:16px}
+.card p{font-size:22px;line-height:1.5;color:#3d3a33}
+.card p + p{margin-top:10px}
+.card .sub{font-size:20px;color:#6B675B;margin-top:auto;padding-top:22px}
+.arrow{width:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.arrow svg{width:38px;height:20px}
+
+/* ── Temperament cells ── */
+.soul{display:flex;gap:48px}
+.soul .cell{flex:1;border-left:6px solid #191814;padding:20px 0 20px 30px;
+  hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.soul .cell b{display:block;font-family:Georgia,serif;font-size:33px;font-weight:600;margin-bottom:16px}
+.soul .cell span{font-size:23px;line-height:1.55;color:#4a463d}
+
+/* ── Motto ── */
+.motto{margin:38px 0 0;border:2px solid #A0432A;border-radius:10px;padding:24px 40px;background:#FDFBF5;
+  font-family:Georgia,serif;font-size:34px;color:#A0432A;text-align:center;line-height:1.45}
+
+/* ── Pills ── */
+.foot{margin-top:32px;display:flex;gap:24px;padding-top:0}
+.foot i{flex:1 1 auto;min-width:max-content;white-space:nowrap;font-style:normal;text-align:center;font-size:22px;
+  color:#A0432A;border:2px solid #A0432A;border-radius:999px;padding:16px 8px;background:#FDFBF5;
+  hyphens:none;-webkit-hyphens:none}
+
+.rule{height:1px;background:#DCD6C7;margin:38px 0 0}
+.note{margin-top:20px;font-size:23px;color:#6B675B}
+.gap{height:36px}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="ht">
+    <h1>OxViz · How a Chart Is Made</h1>
+    <div class="tag">Feed it a table or a sentence; get back paper, ink lines, and one red pen. No browser; no network at runtime.</div>
+  </div>
+  <svg class="mark" viewBox="82 82 348 348" fill="none" role="img" aria-label="OxViz mark: three bars on a baseline, one red sun above the tallest bar">
+    <g stroke="currentColor" stroke-width="24.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M130 418V274"/><path d="M220 418V184"/><path d="M310 418V328"/><path d="M94 418H418"/>
+    </g>
+    <circle cx="220" cy="112" r="30" fill="#A0432A"/>
+  </svg>
+</div>
+
+<div class="gap"></div>
+
+<div class="sec"><span class="no">1.</span>Four families<span class="side">pick what you need to say</span></div>
+<div class="fams">
+  <div class="fam">
+    <b>Data charts</b>
+    <span>35 templates. Given a table with fields and values, lengths, areas and angles follow the data.</span>
+    <span>bar / pie / line / stacked / gantt / flow / …</span>
+    <i>Three more in an on-demand pool — not counted in the 35: boxplot, violin, heatmap.</i>
+  </div>
+  <div class="fam">
+    <b>Explainer diagrams</b>
+    <span>9 diagram types. For mechanisms, layers, cause and effect, or composition.</span>
+    <span>state / loop / journey / tree / fishbone / pyramid / nested / exploded / arch</span>
+    <i>Same table2card input; just switch --type.</i>
+  </div>
+  <div class="fam">
+    <b>Science illustrations</b>
+    <span>6 pieces of labware + 3 assembled setups.</span>
+    <span>Test tube, beaker, Erlenmeyer flask, alcohol lamp, gas jar, iron stand.</span>
+    <span>Paper background or transparent background.</span>
+    <i>Teaching illustration, not an authoritative textbook figure.</i>
+  </div>
+  <div class="fam">
+    <b>Narrative cards</b>
+    <span>15 storykit parts + 38 SCNET parts; stations, packages, doorplates and paths tell a product flow.</span>
+    <span>3–5-station flowcards, or hand-written narrative cards.</span>
+    <i>Card-bottom summary band: 14/16 (default 14).</i>
+  </div>
+</div>
+
+<div class="gap"></div>
+
+<div class="sec"><span class="no">2.</span>One path, six stops<span class="side">from input to checkup — the full journey of one chart</span></div>
+<div class="row">
+  <div class="card">
+    <h3>① Input</h3>
+    <p>CSV / Markdown / TSV, or a sentence of parameters.</p>
+    <p>Read the header first, count the columns, check empty cells. Never guess a column. 这里混进了中文</p>
+    <div class="sub">Read the header first</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>② Pick</h3>
+    <p>Ranking → bar chart. Proportion → pie / doughnut. Time → line chart. To see every category → treemap.</p>
+    <p>Telling a story → a narrative card, not a table forced into a chart.</p>
+    <div class="sub">Ask the relationship first, then pick the chart</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>③ Clean</h3>
+    <p>Empty cells, full-width digits, duplicate names, more than 8 categories.</p>
+    <p>Skipped rows and merged items must be called out; nothing is dropped silently by default.</p>
+    <div class="sub">Name every skip</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>④ Make the card</h3>
+    <p>Data charts: table2card produces an editable JS card.</p>
+    <p>Narrative cards: scaffold lays out the skeleton; you write the composition.</p>
+    <div class="sub">The card is JS — editable</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>⑤ Render</h3>
+    <p>render produces a paper-background SVG; transparent background is available too.</p>
+    <p>to_png rasterizes it into a PNG, 2× by default.</p>
+    <p>deliver runs the whole chain in one command; PNG is the default for sharing.</p>
+    <div class="sub">Send PNG, keep SVG as the master</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>⑥ Check</h3>
+    <p>Four checks: check_overlap, check_glyphs, check_redpen, doctor.</p>
+    <p>Text out of the card, text collisions, container overflow — all are fatal. Any hit blocks delivery.</p>
+    <div class="sub">Zero fatal issues to deliver</div>
+  </div>
+</div>
+
+<div class="gap"></div>
+
+<div class="sec"><span class="no">3.</span>Its temperament<span class="side">quiet, stop, refuse — each for its own reason</span></div>
+<div class="soul">
+  <div class="cell">
+    <b>When it stays quiet</b>
+    <span>Clean data, clear fields: it renders with the defaults. No flags, no unsolicited changes.</span>
+  </div>
+  <div class="cell">
+    <b>When it stops</b>
+    <span>Multiple value columns, duplicate labels, more than 8 categories, missing fonts, missing resvg, text out of the card or text collisions — it names the problem or stops. It never guesses in silence.</span>
+  </div>
+  <div class="cell">
+    <b>When it refuses</b>
+    <span>Unsupported relationships are not forced into a chart: flow draws no loops or merges; sankey draws one total node and one layer in this version; nested / exploded / arch have fixed part counts; scientific claims go no further than “teaching illustration, not an authoritative textbook figure”.</span>
+  </div>
+</div>
+
+<div class="motto">It locks the data, not the style — values determine length, area and angle; you choose the text’s position, color and style.</div>
+
+<div class="foot">
+  <i>No changes without a flag</i>
+  <i>Outputs stay outside the package</i>
+  <i>Name every skipped row and merge</i>
+  <i>Up to 2 red-pen marks per card</i>
+  <i>Teaching illustration · not authoritative</i>
+</div>
+
+<div class="rule"></div>
+<div class="note">Graphic drawn to the OxViz v1.2.0 release spec; wording on the graphic is descriptive and does not replace SKILL.md / README.md.</div>
+
+</body>
+</html>

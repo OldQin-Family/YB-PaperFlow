@@ -1,0 +1,17 @@
+{
+  "schema": "yb-paperflow-draft-lock/2",
+  "path": "examples/success_swimlane4/文字稿.md",
+  "sha256": "77e3391731070abc25b8dd9dff4c6be5d3e527f4752cc2ae0c88fbf1bd4f1928",
+  "bytes": 1646,
+  "content_chars": 545,
+  "locked_at": "2026-12-10T22:36:25+08:00",
+  "confirmed_by": "样例客户（演示）",
+  "confirmation": {
+    "kind": "chat",
+    "ref": "demo:client-confirm-20261203",
+    "source": "确认来源.json",
+    "sha256": "ef1ca6c5074657fe6e19f50f07c58fd7ad8c9db550a568895fcfc82e126e23c2",
+    "bytes": 197
+  },
+  "package_version": "0.9.2"
+}

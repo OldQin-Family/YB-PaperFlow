@@ -1,0 +1,10 @@
+{
+  "schema": "yb-paperflow-terms/1",
+  "terms": [
+    {"preferred": "收数", "forbidden": ["收集数据"], "required": true},
+    {"preferred": "选型", "forbidden": ["选择图表"], "required": true},
+    {"preferred": "起稿", "forbidden": ["开始起草"], "required": true},
+    {"preferred": "落笔", "forbidden": ["开始画"], "required": true},
+    {"preferred": "验收", "forbidden": ["检查通过"], "required": true}
+  ]
+}

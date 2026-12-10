@@ -1,0 +1,10 @@
+{
+  "schema": "yb-paperflow-terms/1",
+  "terms": [
+    {"preferred": "基线", "forbidden": ["起始版本"], "required": true},
+    {"preferred": "收口", "forbidden": ["封口"], "required": true},
+    {"preferred": "泳道", "forbidden": ["流程图"], "required": true},
+    {"preferred": "回件", "forbidden": ["回复文档"], "required": true},
+    {"preferred": "跑闸", "forbidden": ["跑测试"], "required": true}
+  ]
+}

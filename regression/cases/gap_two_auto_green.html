@@ -1,0 +1,15 @@
+<!doctype html><html lang="cn"><head><meta charset="utf-8"><title>29 attack</title>
+<style>
+html,body{margin:0;padding:0;background:#FAF8F2}
+body{width:2400px;height:1700px;position:relative;overflow:hidden;
+ font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#191814;
+ display:flex;flex-direction:column;}
+div{flex:0 0 auto;box-sizing:border-box;padding:8px}
+.a{height:300px;background:#EFEAE0}
+.b{height:100px;margin-top:auto;background:#E4DED2}
+.c{height:300px;margin-top:auto;background:#D8D2C6}
+</style></head><body>
+<div class="a">甲块：两个 auto 段平分画布余量，用来验「非溢出态会不会出现 unknown」。</div>
+<div class="b">乙块：中间块。</div>
+<div class="c">丙块：末块。</div>
+</body></html>

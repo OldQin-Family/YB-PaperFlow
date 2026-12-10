@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>浅浅拼词器 · 主线紧凑图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#FAF8F2}
+body{width:2400px;height:1200px;position:relative;overflow:hidden;
+  font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#191814;
+  padding:60px 120px;display:flex;flex-direction:column}
+.head h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:76px;font-weight:600;line-height:1.12}
+.head .tag{margin-top:16px;font-size:32px;color:#6B675B;line-height:1.4}
+.sec{font-size:38px;font-weight:600;margin:0 0 28px}
+.sec .no{font-family:"Noto Serif SC",serif;color:#A0432A;margin-right:18px}
+.sec .side{font-weight:400;font-size:26px;color:#6B675B;margin-left:22px}
+.row{display:flex;gap:0;align-items:stretch}
+.card{flex:1;background:#F3EFE3;border:1px solid #D8D2C2;border-radius:6px;
+  padding:28px 26px 20px;display:flex;flex-direction:column;position:relative}
+.card h3{font-size:32px;font-weight:600;line-height:1.3;margin-bottom:12px}
+.card p{font-size:32px;line-height:1.58;color:#3d3a33}
+.card p + p{margin-top:6px}
+.card .sub{font-size:24px;color:#6B675B;line-height:1.3;margin-top:auto;padding-top:14px}
+.arrow{width:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.arrow svg{width:38px;height:20px}
+.endline{display:flex;align-items:center;justify-content:center;margin-top:34px}
+.endline .step{background:#F3EFE3;border:1px solid #D8D2C2;border-radius:8px;padding:14px 28px;font-size:26px;color:#3d3a33}
+.endline .arr{width:44px;text-align:center;color:#8a8274;font-size:28px}
+.endline .final{border:2px solid #A0432A;color:#A0432A;font-family:Consolas,monospace;background:#FDFBF5}
+.motto{margin:28px 0 0;border:2px solid #A0432A;border-radius:10px;padding:22px 40px;background:#FDFBF5;
+  font-family:"Noto Serif SC",serif;font-size:34px;line-height:1.38;color:#A0432A;text-align:center}
+.foot{margin-top:auto;display:flex;gap:24px;padding-top:32px}
+.foot i{flex:1 1 auto;min-width:max-content;white-space:nowrap;font-style:normal;text-align:center;font-size:24px;
+  color:#A0432A;border:2px solid #A0432A;border-radius:999px;padding:14px 8px;background:#FDFBF5}
+.rule{height:1px;background:#DCD6C7;margin:32px 0 0}
+.note{margin-top:14px;font-size:23px;line-height:1.4;color:#6B675B}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>浅浅拼词器 · 一句人话，拼成能用的提示词</h1>
+  <div class="tag">说一句想要什么 → 本机拆格、拼句 → 复制去出图；不联网、不上传、不替你改图</div>
+</div>
+
+<div class="sec" style="margin-top:36px"><span class="no">一</span>一条主线，四站走通<span class="side">从一句话到一张图</span></div>
+<div class="row">
+  <div class="card">
+    <h3>① 输入一句话</h3>
+    <p>打开输入框，把想要的画面、风格、数量随口说成一句人话，不用背提示词，也不用查参数表。</p>
+    <p>说清给谁看、放哪里，剩下的交给下面三步。</p>
+    <div class="sub">一句话就够</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>② 拆成四格</h3>
+    <p>先把这句话拆成主体、动作、场景、风格四格；缺哪格就用默认值补齐，四格都不许空着。</p>
+    <p>拆不准的格子标红，等人改一格，不整句重写。</p>
+    <div class="sub">缺格补默认</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>③ 拼回提示词</h3>
+    <p>四格按固定顺序拼回去，中文可读、英文可粘贴；长度按模型上限截断，先保主体和动作。</p>
+    <p>拼好的句子可直接复制，不再手工调顺序。</p>
+    <div class="sub">一键复制</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>④ 出图再回改</h3>
+    <p>粘到画图工具里生成；图不对就回到第二格改一格，再拼一次，不用从头写。</p>
+    <p>满意就存成模板，下次换主体就能复用。</p>
+    <div class="sub">改一格就够</div>
+  </div>
+</div>
+
+<div class="endline">
+  <div class="step">一句人话</div>
+  <div class="arr">→</div>
+  <div class="step">四格与拼句</div>
+  <div class="arr">→</div>
+  <div class="step final">可复制的提示词</div>
+</div>
+
+<div class="motto">它把话捋顺，不替你创作；图好不好看，仍归你的眼睛。</div>
+
+<div class="foot">
+  <i>不联网</i>
+  <i>不上传</i>
+  <i>可离线</i>
+  <i>一句话起步</i>
+</div>
+
+<div class="rule"></div>
+<div class="note">图据示例项目 v1 口径绘制；图上文字为说明性表述，不替代正文。</div>
+
+</body>
+</html>

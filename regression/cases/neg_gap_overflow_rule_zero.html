@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>本地命令行工具 · 发版五步走</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#FAF8F2}
+body{width:2400px;height:1700px;position:relative;overflow:hidden;
+  font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#191814;
+  padding:80px 120px;display:flex;flex-direction:column}
+.head h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:88px;font-weight:600;line-height:1.1}
+.head .tag{margin-top:24px;font-size:33px;color:#6B675B}
+.sec{font-size:38px;font-weight:600;margin:0 0 40px}
+.sec .no{font-family:"Noto Serif SC",serif;color:#A0432A;margin-right:18px}
+.sec .side{font-weight:400;font-size:28px;color:#6B675B;margin-left:22px}
+.row{display:flex;gap:0;align-items:stretch}
+.card{flex:1;background:#F3EFE3;border:1px solid #D8D2C2;border-radius:6px;
+  padding:36px 24px 32px;display:flex;flex-direction:column;position:relative}
+.card h3{font-size:29px;font-weight:600;margin-bottom:16px}
+.card p{font-size:23px;line-height:1.66;color:#3d3a33}
+.card p + p{margin-top:10px}
+.card .sub{font-size:20px;color:#6B675B;margin-top:auto;padding-top:24px}
+.card.key{border:2px solid #A0432A;color:#A0432A}
+.arrow{width:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.arrow svg{width:38px;height:20px}
+.endline{display:flex;align-items:center;justify-content:center;margin-top:56px}
+.endline .step{background:#F3EFE3;border:1px solid #D8D2C2;border-radius:8px;padding:14px 30px;font-size:25px;color:#3d3a33}
+.endline .arr{width:44px;text-align:center;color:#8a8274;font-size:28px}
+.endline .final{border:2px solid #A0432A;color:#A0432A;font-family:Consolas,monospace;background:#FDFBF5}
+.soul{display:flex;gap:48px}
+.soul .cell{flex:1;border-left:6px solid #191814;padding:24px 0 24px 30px}
+.soul .cell.red{border-left-color:#A0432A}
+.soul .cell b{display:block;font-family:"Noto Serif SC",serif;font-size:33px;font-weight:600;margin-bottom:18px}
+.soul .cell span{font-size:25px;line-height:1.68;color:#4a463d}
+.foot{margin-top:auto;display:flex;gap:24px;padding-top:56px}
+.foot i{flex:1 1 auto;min-width:max-content;white-space:nowrap;font-style:normal;text-align:center;font-size:24px;
+  color:#A0432A;border:2px solid #A0432A;border-radius:999px;padding:16px 8px;background:#FDFBF5}
+.rule{height:1px;background:#DCD6C7;margin:40px 0 0}
+.note{margin-top:20px;font-size:23px;color:#6B675B}
+.src{margin-top:28px;padding-top:18px;border-top:1px solid #DCD6C7;font-size:20px;line-height:1.45;color:#6B675B}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>本地命令行工具 · 发版五步走</h1>
+  <div class="tag">我有一个本地命令行小工具，每次发版都手忙脚乱，想把流程固定成一张图，贴在工作台旁边提醒自己。</div>
+</div>
+
+<div class="sec" style="margin-top:240px"><span class="no">一</span>一条主线，五步走通<span class="side">流程是这样的，按顺序走：</span></div>
+<div class="row">
+  <div class="card">
+    <h3>① 先冻结需求</h3>
+    <p>先冻结需求：<br>把这一版要做的<br>功能列清楚，<br>不再临时加东西；</p>
+    <div class="sub">先定范围 · 不加项</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>② 跑检查</h3>
+    <p>跑检查：在干净<br>环境里把工具的<br>命令逐条跑一遍，<br>确认该成功的成功、<br>该报错的报错；</p>
+    <div class="sub">干净环境 · 逐条跑</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>③ 改文档</h3>
+    <p>改文档：把这一版<br>改了什么写进<br>说明文档，命令示例<br>逐条核对还能不能跑；</p>
+    <div class="sub">说明与示例 · 对齐</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>④ 打版本号</h3>
+    <p>打版本号：版本号<br>只进文件名和<br>文档头部，<br>图上不挂版本号；</p>
+    <div class="sub">版本入名 · 不入图</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card key">
+    <h3>⑤ 交付归档</h3>
+    <p>交付归档：把成品<br>放进归档目录，<br>旧版本单独留着，<br>不覆盖。</p>
+    <div class="sub">红笔在这里 · 别漏</div>
+  </div>
+</div>
+
+<div class="endline">
+  <div class="step">台边一张图</div>
+  <div class="arr">→</div>
+  <div class="step">每次发版照着走</div>
+  <div class="arr">→</div>
+  <div class="step final">旧版不覆盖</div>
+</div>
+
+<div class="sec" style="margin-top:48px"><span class="no">二</span>两个提醒</div>
+<div class="soul">
+  <div class="cell">
+    <b>给自己的图</b>
+    <span>一眼看出先后：①到⑤顺着箭头走，红笔只落在最后一张卡片上。</span>
+  </div>
+  <div class="cell">
+    <b>不做的事</b>
+    <span>不临时加功能，不覆盖旧版本，不在图上挂版本号。</span>
+  </div>
+</div>
+
+<div class="src">文字稿原文（逐字保留供核对）：# 一个本地命令行工具的发版流程（用户提供文字稿） 我有一个本地命令行小工具，每次发版都手忙脚乱，想把流程固定成一张图，贴在工作台旁边提醒自己。 流程是这样的，按顺序走： 1. 先冻结需求：把这一版要做的功能列清楚，不再临时加东西； 2. 跑检查：在干净环境里把工具的命令逐条跑一遍，确认该成功的成功、该报错的报错； 3. 改文档：把这一版改了什么写进说明文档，命令示例逐条核对还能不能跑； 4. 打版本号：版本号只进文件名和文档头部，图上不挂版本号； 5. 交付归档：把成品放进归档目录，旧版本单独留着，不覆盖。</div>
+
+<div class="foot">
+  <i>需求先冻结</i>
+  <i>检查跑干净</i>
+  <i>文档对得上</i>
+  <i>版本进文件名</i>
+  <i>归档不覆盖</i>
+</div>
+
+<div class="rule"></div>
+<div class="note">图据用户文字稿口径绘制；图上文字为说明性表述，不替代正文。</div>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "schema": "paperflow.pair.v1",
+  "package_version": "0.9.2",
+  "template": "swimlane-cn",
+  "canvas": {
+    "width": 2400,
+    "height": 1700
+  },
+  "html": {
+    "path": "fig.html",
+    "bytes": 8388,
+    "sha256_16": "f9f53783c3ea74cf"
+  },
+  "png": {
+    "path": "fig.png",
+    "bytes": 300607,
+    "sha256_16": "dd7a341725f25005"
+  },
+  "draft": null,
+  "gate": {
+    "natural_height": 1662,
+    "slack_max": 100
+  },
+  "created_at": "2026-12-10T22:36:35+08:00"
+}

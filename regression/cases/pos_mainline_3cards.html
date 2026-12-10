@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>纸墨产线 · 一段话怎么变成一张图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#FAF8F2}
+body{width:2400px;height:1700px;position:relative;overflow:hidden;
+  font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#191814;
+  padding:64px 120px;display:flex;flex-direction:column}
+.head h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:88px;font-weight:600;line-height:1.1}
+.head .tag{margin-top:24px;font-size:33px;color:#6B675B}
+.sec{font-size:38px;font-weight:600;margin:0 0 30px}
+.sec .no{font-family:"Noto Serif SC",serif;color:#A0432A;margin-right:18px}
+.sec .side{font-weight:400;font-size:28px;color:#6B675B;margin-left:22px}
+.row{display:flex;gap:0;align-items:stretch}
+.card{flex:1;background:#F3EFE3;border:1px solid #D8D2C2;border-radius:6px;
+  padding:36px 24px 32px;display:flex;flex-direction:column;position:relative}
+.card h3{font-size:29px;font-weight:600;margin-bottom:16px}
+.card p{font-size:23px;line-height:1.66;color:#3d3a33}
+.card p + p{margin-top:10px}
+.card .sub{font-size:20px;color:#6B675B;margin-top:auto;padding-top:24px}
+.arrow{width:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.arrow svg{width:38px;height:20px}
+.endline{display:flex;align-items:center;justify-content:center;margin-top:36px}
+.endline .step{background:#F3EFE3;border:1px solid #D8D2C2;border-radius:8px;padding:14px 30px;font-size:25px;color:#3d3a33}
+.endline .arr{width:44px;text-align:center;color:#8a8274;font-size:28px}
+.endline .final{border:2px solid #A0432A;color:#A0432A;font-family:Consolas,monospace;background:#FDFBF5}
+.soul{display:flex;gap:48px}
+.soul .cell{flex:1;border-left:6px solid #191814;padding:20px 0 20px 30px}
+.soul .cell b{display:block;font-family:"Noto Serif SC",serif;font-size:33px;font-weight:600;margin-bottom:16px}
+.soul .cell span{font-size:24px;line-height:1.62;color:#4a463d}
+.motto{margin:32px 0 0;border:2px solid #A0432A;border-radius:10px;padding:24px 40px;background:#FDFBF5;
+  font-family:"Noto Serif SC",serif;font-size:36px;color:#A0432A;text-align:center}
+.foot{display:flex;gap:24px;padding-top:0}
+.foot i{flex:1 1 auto;min-width:max-content;white-space:nowrap;font-style:normal;text-align:center;font-size:24px;
+  color:#A0432A;border:2px solid #A0432A;border-radius:999px;padding:16px 8px;background:#FDFBF5}
+.rule{height:1px;background:#DCD6C7;margin:36px 0 0}
+.note{margin-top:20px;font-size:23px;color:#6B675B}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>纸墨产线 · 它怎么把一段话变成一张图</h1>
+  <div class="tag">收稿 → 成稿 → 验收 —— 三个停留点走完，才交人看</div>
+</div>
+
+<div class="sec" style="margin-top:36px"><span class="no">一</span>一条主线，三个停留点</div>
+<div class="row">
+  <div class="card">
+    <h3>① 收稿</h3>
+    <p>先把文字稿从头读到尾<br>数字站点边界都抄进表<br>缺的字先问客户补齐</p>
+    <p>不替客户改半句口径<br>也不顺手添一句闲话<br>原话整段交给下一站</p>
+    <div class="sub">先读 · 后问</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>② 成稿</h3>
+    <p>按文字稿排行逐张排卡<br>每行最多十一个全角字<br>超了就换行再钉死</p>
+    <p>站数要和卡片数对上<br>标题写三个停留点<br>全图只留一处重点红框</p>
+    <div class="sub">先排 · 后钉</div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 38 20"><path d="M2 10h30M26 4l10 6-10 6" fill="none" stroke="#8a8274" stroke-width="2.6"/></svg></div>
+  <div class="card">
+    <h3>③ 验收</h3>
+    <p>先量自然高再渲图落盘<br>画布余量留在一百以内<br>闸过再交给人眼读</p>
+    <p>卡片顺序从头读一遍<br>交付段只许出现一次<br>重点红只留一处就好</p>
+    <div class="sub">先闸 · 后眼</div>
+  </div>
+</div>
+
+<div class="endline">
+  <div class="step">一段文字</div>
+  <div class="arr">→</div>
+  <div class="step">三个停留点</div>
+  <div class="arr">→</div>
+  <div class="step final">一张图</div>
+</div>
+
+<div class="sec" style="margin-top:40px"><span class="no">二</span>它的脾气</div>
+<div class="soul">
+  <div class="cell">
+    <b>它先按原稿走</b>
+    <span>文字稿里有的数字和边界，一个字不添不改；缺的字先问客户补，不自己编。</span>
+  </div>
+  <div class="cell">
+    <b>它不替你拍板</b>
+    <span>站名、口径、发不发，都由客户定；它只把话说清、把图排齐。</span>
+  </div>
+  <div class="cell">
+    <b>它把闸放在人前</b>
+    <span>机器闸先拦硬伤：余量、折行、引号、重名；人眼只看它看不见的语义与气质。</span>
+  </div>
+</div>
+
+<div class="motto">三个停留点走完，才交人看</div>
+
+<div class="sec" style="margin-top:32px"><span class="no">三</span>四条底线</div>
+<div class="foot">
+  <i>数字不改写成故事</i>
+  <i>站名对得上卡数</i>
+  <i>每行只留十一字</i>
+  <i>闸过才算干净</i>
+</div>
+
+<div class="rule"></div>
+<div class="note">图据 paperflow 主线型口径绘制；文字为说明性表述，不替代 SKILL 正文。</div>
+
+</body>
+</html>
