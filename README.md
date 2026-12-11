@@ -92,7 +92,7 @@ YB PaperFlow 的前身是余白长期自用的出图产线。ShipGo、浅浅拼�
 4. **Noto Serif SC**，Regular 与 SemiBold 600 两档；
 5. **Windows PowerShell**（或 pwsh）——Edge 无头调用宿主，`doctor` 第 3 项会验。
 
-除 Pillow 外不需要第三方 Python 包。`doctor` 不联网、不自动安装；缺什么会明确报告。首发完整验收环境是 Windows + Microsoft Edge，其他平台不在本次完整实测范围内。
+除 Pillow 外不需要第三方 Python 包。`doctor` 不联网、不自动安装；缺什么会明确报告。首发完整验收环境是 Windows + Microsoft Edge，其他平台不在本次完整实测范围内。 0.4.4 至 0.9.0 共八轮真机盲测，测试环境包括豆包、WorkBuddy、千问、讯飞 Loomy、小浣熊等国内常用办公 Agent，搭配各自的 Flash 档模型，均跑通交付位。
 
 在包根目录执行：
 
@@ -288,4 +288,4 @@ py -B paperflow.py deliver "$proj.html" "$proj.png" "$gate" --to "$out" --name d
 
 ---
 
-*YB PaperFlow 0.9.2 ｜ OldQin-Family ｜ MIT ｜ 2026-12*
+*YB PaperFlow 0.9.4 ｜ OldQin-Family ｜ MIT ｜ 2026-12*

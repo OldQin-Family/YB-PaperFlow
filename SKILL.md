@@ -1,6 +1,6 @@
 ---
 name: yb-paperflow
-name_en: YB Paperflow
+name_en: YB PaperFlow
 name_zh: 余白·纸墨示意图产线
 description: Production line for paper-ink editorial diagrams — flowcharts (mainline), full-machine overviews, and swimlanes built as single-file HTML and rendered by headless Edge, with on-the-spot number re-computation, unified canvas, machine self-check gates and fingerprint delivery. Use when the user hands over a write-up and asks for 流程图/示意图/整机图/泳道图/中英对/重渲/插图落包, or mentions ShipGo, 浅浅拼词器, Breeze TTS, 端口扳手, 来料检验 style diagrams. NOT for data visualization (pie, bar, line, scatter, charts with axes or data series) — those belong to OxViz / minicharts.
 description_en: Production line for paper-style release flowcharts (mainline / overview / swimlane, Chinese and English pairs) built as single-file HTML rendered by headless Edge, with on-the-spot number re-computation, unified canvas, machine self-check gates and fingerprint delivery. Use when the user hands over a project write-up and asks for release flowcharts, an English pair, a re-render, or figure placement in a package.
@@ -8,12 +8,42 @@ description_zh: 纸墨风示意图产线：文字稿→（有发布包就现场�
 argument-hint: Project write-up path + release package path (+ target folder for delivery)
 argument-hint-en: Project write-up path + release package path (+ target folder for delivery)
 argument-hint-zh: 给出文字稿路径、发布包路径（数字要现场复算），落位交付时再给目标目录
-version: 0.9.2
+version: 0.9.4
 user-invocable: true
 ---
 
-# 余白·纸墨示意图产线（YB Paperflow）
+# 余白·纸墨示意图产线（YB PaperFlow）
 把“给项目出说明性示意图”这件重复劳动固定下来。**图的口径不在本产线里定义**——验收标准引用家版《发布流程图规范》（github-release 分册④），本产线只管怎么把它做出来、怎么自查、怎么落位。
+
+## 一页速查卡
+
+先看这一屏（第一次用）：
+- 这是什么：文字稿 → 单文件 HTML → Edge 无头渲图 → 机器闸 → 指纹交付。
+- 先读 5 节：边界／命门／命令可用状态表／冷启动 P0 八条／九步管线（合计 7,520 字符，读完就能开第一张）。
+- 判型先于选命令：主线 3~6 站／整机型三段／泳道 ≥3 角色（九步 §0；判错型整单返工）。
+- 报错先查 `references/pitfalls.md`「错误码总表」；gate 入口码另见 `references/gate-codes.md`。
+- 交付红线：只出图，不动 README／.git，不点发布（九步 §8）。
+
+| 要做的事 | 命令 |
+|---|---|
+| 开工体检 | `py -B paperflow.py cold-start`；`py -B paperflow.py doctor --json` |
+| 量高 | `py -B paperflow.py probe <fig.html> [--canvas=WxH]` |
+| 渲图 | `py -B paperflow.py render <fig.html> <fig.png> --canvas=WxH --template=<name> --pair` |
+| 过闸 | `py -B paperflow.py gate <fig.png> <fig.html> --lang=cn --canvas=WxH --pair <png>.pair.json` |
+| 布线（泳道） | `py -B paperflow.py link <fig.html> --apply`（改版面后必重跑） |
+| 一条龙 | `py -B paperflow.py build <fig.html> <fig.png> --canvas=WxH --template=<name>` |
+| 交付 | `py -B paperflow.py deliver <html> <png> <gate-report.json> --to <dir> --name <slug>`（gate 绿报告 `next` 里有现成命令，填报告名／`--to`／`--name` 三个占位符即可） |
+| 交付复核 | `py -B paperflow.py report <delivery>/delivery.json --verify` |
+| 稿预检 | `py -B paperflow.py draft-check <稿.md> <fig.html>` |
+| PNG 体检 | `py -B paperflow.py png-meta <fig.png>` |
+
+三个最容易错的：
+
+- `gate` 位置参数是 `<png> <html>`，传反报 `E_GATE_INPUT`；
+- 样例 HTML 名是 `fig.html`，不是 `index.html`；
+- 命令一律在包根执行、写全 `paperflow.py <子命令>`（漏脚本名 rc=2）。
+
+错误码去哪查：`references/gate-codes.md`（gate 入口码全表）与 `references/pitfalls.md`（错误码总表）。
 
 ## 第一张图只看这 5 节
 
@@ -25,7 +55,9 @@ user-invocable: true
 4. **冷启动 P0 八条（开箱先照做）**——环境与纪律；
 5. **九步管线**——只做 0–6 步就能出第一张过闸的图；7–9 步等交付再做。
 
-素材混指令、人味模式、窄栏可读性、Pitfalls、Verification、文档索引，第一张图过闸后再看。
+读完这 5 节就可以开工，其余章节等你撞到再回来查。
+
+素材混指令留到第二张图再读；环境体检、最小验收开工前顺带看；人味模式、窄栏可读性、Pitfalls、Verification、文档索引按需再查。
 
 ## 边界（先读这条）
 
@@ -37,11 +69,13 @@ user-invocable: true
 **只引不抄**：验收优先读本页“最小验收”兜底；有分册④时以分册④为准，不复制其条文。改口径改分册④，改做法改这里。
 
 ## 缺核心数据怎么办（先问人类）
+> 【按需】
 - 唯一判据：**补错了，读者会不会接收到错误事实？** 会→问；不会→AI 自定。
 - 事实层归人类（数字、名称、口径、结论），表达层归 AI（措辞、排版、构件选择）；灰区标注「拟写」并在交付说明申报。
 - 一次问清，不挤牙膏；这条只进文档，不写进 gate 代码。
 
 ## 最小验收（包内兜底；冲突以分册④为准——本节只供冷窗开工，不替代/不复制分册④）
+> 【开工前顺带看】
 1. 头部不挂版本号；版本只进文件名。
 2. 主线卡按文字稿站名逐行抄，不合并、不补造；3～6 卡按 `components.md §1` 换算。
 3. 终点条落“用户主场”，交付段全图只出现一次。
@@ -51,14 +85,16 @@ user-invocable: true
 7. 中英对与指纹落位按门面 README「第一张图：五步跑通」与「命令地图」；`gate` 必带项以该处命令与 `examples/端到端示例.md` 为准。
 8. 语义、字形、术语跨张、观看距离归人眼；机器闸只报它看得见的。
 ## 不做什么（守住特点）
+> 【按需】
 - **数据可视化不做**：饼图、柱状图、折线、散点、漏斗、任何带坐标轴或数据系列的图——归 OxViz／minicharts。
 - **甘特图、组织架构图不做**：能做但失色；改画“里程碑主线图／分层栅栏图”，别半做。
 - 一句话判据：**这图靠文字和框线讲清楚 → 纸墨；靠刻度和比例讲清楚 → 交出去。**
 
 ## 命门（比任何构件都重要）
-一支红笔——**决策强调红全图只许 1~2 处**。**两类红分清**：强调红＝替读者指路的那一两处（占额度）；品牌红／收口红＝标志的点、节号、描边（体统，不占额度）。判据一句话：**“这张图的重点红在哪一处？”答得出来就不花，答不出来就是花。** 闸只报横带数与跨度，裁不裁由人判。**题眼红框（`.motto`）一律属品牌红/收口红，不占强调红额度。** **gate notes 报的「红色横带 N 段」不是强调红处数**——横带把节号、描边、motto 框、胶囊边一起算进去；泳道实测报 5 段而强调红只 2 处，拿段数去比「≤2 处」会误判超标。
+一支红笔——**决策强调红全图只许 1~2 处**。**两类红分清**：强调红＝替读者指路的那一两处（占额度）；品牌红／收口红＝标志的点、节号、描边（体统，不占额度）。判据一句话：**“这张图的重点红在哪一处？”答得出来就不花，答不出来就是花。** 闸只报横带数与跨度，裁不裁由人判。**题眼红框（`.motto`）一律属品牌红/收口红，不占强调红额度。** **gate notes 报的「红色横带 N 段」不是强调红处数**——横带把节号、描边、motto 框、胶囊边一起算进去；泳道实测报 5 段而强调红只 2 处，拿段数去比「≤2 处」会误判超标。（题眼＝图顶那句立场红框，样式见九步 2／3）
 
 ## 命令可用状态表
+**这张表是选完型之后用的**：先做九步 §0 判型（主线／整机型／泳道），判错型整单返工。
 
 | 命令 | 本版 | 文档指针 |
 |---|---|---|
@@ -75,6 +111,7 @@ user-invocable: true
 - **公共布尔开关**：所有子命令都接受 `--redact`／`--no-ascii`／`--json`；不适用时忽略，不改变语义；`--report`／`--workdir`／`--edge` 仍按各命令签名。
 
 ## 环境体检（开工先跑，给 AI 看的）
+> 【开工前顺带看】
 ```powershell
 py -B paperflow.py cold-start
 py -B paperflow.py doctor --json
@@ -97,6 +134,7 @@ py -B paperflow.py doctor --json
 8. **先数骨架再排版**：空壳母版先 `probe` 量空高（`--canvas` 只回 slack；`--slack-max` 是 gate 参数，probe 不接受），按母版骨架填，别先写满再挤。
 
 ## 素材混指令（0.5／C09；不自动改原文）
+> 【第二张图再读】
 1. `material-plan 素材.md --out plan.json`——只出计划（`approved=false`），逐行标 `content`／`action`。首遍仍向 stderr 打一行「待复核」清单（role=content 且含制作指令词的行），**同时把同一份标记落进 `plan.json`**：每行增 `needs_review`（布尔）与 `review_reason`（字符串）——role=content 且含制作指令词 → `needs_review=true`、`review_reason="含制作指令词但判 content"`；其余 `false`／空串。旧计划没有这两个键 → 按 `false`／`""` 兼容，不报错。**stderr 的待复核行必须人看**，不自动改 role、不动 plan 字节（0.8.1 A1）。
    限定取材行（0.9.2 刀1）：`--lines 3,7-9` 只让这些行（1 起闭区间，半角逗号分隔 `N` 或 `N-M`）参与取材——区间外一律 `role=action`、`reason="out_of_lines:<原 spec>"`、不进摘录；plan 仍全量行（行号与源一一对应）。不给 `--lines` 与旧行为逐字节相同；不能与 `--segments-draft`／`--apply-segments` 同用（`E_CLI_ARITY`）；语法／倒置／越界／空值报 `E_MATERIAL_LINES_RANGE`（detail=syntax／order／range／empty，rc=2、不写件）。
 2. 人看 `plan.json` 确认正文／指令；可直接改 `role`／`reason`（`text` 不动）。产线不判素材真伪。小节头（`要求：`／`说明：`）或块级短标题后**紧邻**的顶层列表项自动继承 action（reason=`section_inherit:<头原文>`）；被继承的行人工改回 `content` 即可，`--approve` 沿用旧计划优先。
@@ -134,6 +172,7 @@ py -B paperflow.py doctor --json
 **补线片段（same-col，0.9.2 刀3）**：泳道图里 `link` 报告会用 `same_col` 列出「同列相邻、未声明」的节点对——`link fig.html --report r.json` → `same-col r.json [--col <1起列号>] [--kind parallel|handoff]` 把它们转成可粘贴的空开闭 `<g class="swim-link" data-from="…" data-to="…" data-kind="…"></g>` 片段（不带 sig／path）；粘进现有 `<svg class="swim-links">` 后照旧 `link --apply` 布线，再 render→gate。**只生成、不自动改源**：不插片段、不动既有声明；`--kind handoff` 只出同列向下候选（向上跳过并计入头注释），同列向上仍留 back 后续单。
 
 ## 可选人味模式（0.4.0，默认关）
+> 【按需】
 只在客户明确允许 AI 起草时开；brief→AI 初稿→人味润色→客户确认→`terms-check` 锁术语→`draft-lock` 冻稿→`gate --draft --draft-lock --terms`。默认路径不变，绝不静默改写原文。详见 `references/draft-mode.md`。
 
 ## 九步管线
@@ -200,11 +239,13 @@ render 的 `--template` 与 gate 从 pair 读的 template 必须一致；两处 
 审阅意见分三档：**必须改**（术语／口径／数字含义错）照改，两候选选**与另一语言对齐**的；**口径偏移**改回原口径，两边同漏同步改并报备；**图上不展开**（精确边界／例外／字段口径）不加字，交付说明指回文档。三条铁律：**① 事实归内容方，表述归产线**；**② 图上每个断言都要能对回发布文书**；**③ 越清单改动必须自报**。
 
 ## 窄栏可读性（出图前就定）
+> 【按需】
 2400 宽进 README 窄栏 `<img width="1000">` = **41.7%**；最小字号乘 0.417 若 <10px 缩略必糊。口径：缩略插 + 可点开原图 + 图组上方一行引导；不另出屏幕尺寸版。
 
 **`.src` 对拍正文块**（仅 `gate --draft` 用）：按 components §12，20px 起、优先 23px，宽度随正文、允许自然折行；挂了这块的图，交付单必须勾"缩略不可读"，别拿 12px 灰字凑对拍，也别为它缩正文。
 
 ## Pitfalls（最常踩的 10 条；完整坑库见 [pitfalls](references/pitfalls.md)）
+> 【按需】
 1. **探针匹配 body 规则要连 `height` 锚定**——否则量回来的是画布高不是自然高。
 2. **Edge headless 输出通道按宿主分**——统一走 `_run_edge`（PowerShell 中转），别绕过直调。
 3. **中文路径别进命令行字面量**（转码损坏）——`os.listdir` 取真名拼接。
@@ -217,12 +258,14 @@ render 的 `--template` 与 gate 从 pair 读的 template 必须一致；两处 
 10. **手绘间距必须量**——改文案先 probe，用数字决定收哪一档。
 
 ## Verification
+> 【按需】
 三套互对：Python/PIL（像素与哈希）· PowerShell（Get-FileHash / System.Drawing）· 亲眼读成品图；三套都过才叫过，缺一套就说明缺哪套。**外加一套：反向验证。** 好图全过只证明“没报错”，不证明“会报错”；每改一次闸，至少故意做坏一件，确认每条硬闸都被抓到并点名。**闸不拦错＝假绿**。
 **眼检二次核**：全图通读后，再按 1000px 缩略尺寸看一遍——检查裁切、胶囊与题眼在缩放下是否仍可读；两次都过才算眼检过。
 
 交付报账最小集：`doctor` 全绿 ＋ `probe` 稳定 samples ＋ `gate` JSON（fails 空）＋ PowerShell 哈希对拍 ＋ 亲眼读 ＋ 坏件拦截记录 ＋ “这道闸看不见什么”一句。
 
 ## 文档索引
+> 【按需】
 
 | 文档 | 内容 |
 |---|---|
@@ -233,26 +276,4 @@ render 的 `--template` 与 gate 从 pair 读的 template 必须一致；两处 
 | components.md | 构件 CSS 片段、卡数换算、连接构件 |
 | README.md | 30 秒看懂、第一张图：五步跑通、命令地图 |
 
-## 一页速查卡
-
-| 要做的事 | 命令 |
-|---|---|
-| 开工体检 | `py -B paperflow.py cold-start`；`py -B paperflow.py doctor --json` |
-| 量高 | `py -B paperflow.py probe <fig.html> [--canvas=WxH]` |
-| 渲图 | `py -B paperflow.py render <fig.html> <fig.png> --canvas=WxH --template=<name> --pair` |
-| 过闸 | `py -B paperflow.py gate <fig.png> <fig.html> --lang=cn --canvas=WxH --pair <png>.pair.json` |
-| 布线（泳道） | `py -B paperflow.py link <fig.html> --apply`（改版面后必重跑） |
-| 一条龙 | `py -B paperflow.py build <fig.html> <fig.png> --canvas=WxH --template=<name>` |
-| 交付 | `py -B paperflow.py deliver <html> <png> <gate-report.json> --to <dir> --name <slug>`（gate 绿报告 `next` 里有现成命令，填报告名／`--to`／`--name` 三个占位符即可） |
-| 交付复核 | `py -B paperflow.py report <delivery>/delivery.json --verify` |
-| 稿预检 | `py -B paperflow.py draft-check <稿.md> <fig.html>` |
-| PNG 体检 | `py -B paperflow.py png-meta <fig.png>` |
-
-三个最容易错的：
-
-- `gate` 位置参数是 `<png> <html>`，传反报 `E_GATE_INPUT`；
-- 样例 HTML 名是 `fig.html`，不是 `index.html`；
-- 命令一律在包根执行、写全 `paperflow.py <子命令>`（漏脚本名 rc=2）。
-
-错误码去哪查：`references/gate-codes.md`（gate 入口码全表）与 `references/pitfalls.md`（错误码总表）。
 

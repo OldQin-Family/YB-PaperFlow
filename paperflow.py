@@ -3327,7 +3327,7 @@ def _c3_marker_marks(item, csw, mkdefs=None):
             # 凭空报 unresolved，但几何仍是真轮廓（不是 AABB）。
             _kids = []
             for _i2, _ds in enumerate(_d.get("children_d") or []):
-                _swi = ((_d.get("children_sw") or [])[_i2:i2 + 1] or ["0"])[0]
+                _swi = ((_d.get("children_sw") or [])[_i2:_i2 + 1] or ["0"])[0]
                 _kids.append({"tag": "path", "geom": {"d": _ds},
                               "sw": _swi, "stroke": "black", "fill": "none",
                               "cap": "butt", "join": "miter",
@@ -10288,7 +10288,9 @@ def cold_start_report(edge=None):
     if not templates["ok"]:
         fails.append("templates")
     ok = not fails
-    nxt = (["⚠ 本命令不含 Edge 无头通道／截图／workdir ——「静态件齐」不等于能出图；"
+    nxt = (["先读 SKILL.md 的 5 节（合计 7,520 字符）：边界 → 命门 → 命令可用状态表 → "
+            "冷启动 P0 八条 → 九步管线；读完再跑下面那条 doctor，其余章节撞到再回查。",
+            "⚠ 本命令不含 Edge 无头通道／截图／workdir ——「静态件齐」不等于能出图；"
             "开工许可请跑 py -B paperflow.py doctor --json，看 11 项全 True。",
             "静态件齐。"]
            if ok else
@@ -11576,7 +11578,8 @@ def _deliver_main_impl(html, png, report_json, to_dir=None, name=None, rev=None,
     # （大小写、尾随点别名折叠后），落位时就会互相覆盖，复制／rename 之前拒。
     name_roles = {}
     for role, p in (("html", html), ("png", png), ("draft", draft), ("terms", terms),
-                    ("draft-lock", draft_lock), ("confirmation", confirm)):
+                    ("draft-lock", draft_lock), ("confirmation", confirm),
+                    ("material-plan", material_plan)):
         if not p:
             continue
         base_name = os.path.basename(p)
@@ -12257,7 +12260,7 @@ def _delivered_verdict_digest(dobj, base):
             or not isinstance(c.get("height"), int):
         return None
     # inputs 取 delivery.json files[] 记录的交付时实算哈希（不是当前磁盘值）：
-    # 这样「产物被换」仍由既有逐件哈希链报 E_DIVER_COPY，digest 只盯
+    # 这样「产物被换」仍由既有逐件哈希链报 E_DELIVER_COPY，digest 只盯
     # gate-report 判词本身（219 §7 的 N11 语义；不抢既有码的判位）。
     shas = {}
     for role in ("html", "png", "pair"):

@@ -1,10 +1,10 @@
 {
   "schema": "yb-paperflow-draft-lock/2",
-  "path": "examples/success_swimlane6/文字稿.md",
+  "path": "D:\\TieLiu图书馆\\deepseek_H\\家_skill\\YB-PaperFlow\\YB-PaperFlow-0.9.2\\examples\\success_swimlane6\\文字稿.md",
   "sha256": "176d5a04e2d5bb9961062bfd2c5d500adb79fc884da488ad8e58df2ae2259a0b",
   "bytes": 1203,
   "content_chars": 340,
-  "locked_at": "2026-12-10T22:36:36+08:00",
+  "locked_at": "2026-12-11T20:50:46+08:00",
   "confirmed_by": "样例客户（演示）",
   "confirmation": {
     "kind": "chat",
@@ -13,5 +13,5 @@
     "sha256": "f4acc038fd38dda52185e91f68ba13e5d19c670da08380340bb4f5d6ce26cb45",
     "bytes": 196
   },
-  "package_version": "0.9.2"
+  "package_version": "0.9.4"
 }

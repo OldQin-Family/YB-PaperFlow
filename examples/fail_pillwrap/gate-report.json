@@ -34,8 +34,8 @@
     },
     "pair": {
       "path": "fail.png.pair.json",
-      "sha256": "7be5ad5686715a47157b93c06e6dda647719e55029fcb503f1aa9455955c70ce",
-      "bytes": 536
+      "sha256": "5aa34bd9b7c9a2e61d9a9471045ef98ac6359099cabd4d373703a9e16120eb8f",
+      "bytes": 545
     }
   },
   "checks_run": 41,
@@ -368,7 +368,7 @@
     "text_width": 2240
   },
   "workdir": "<workdir>",
-  "package_version": "0.9.2",
+  "package_version": "0.9.4",
   "draft": null,
   "draft_lock": null,
   "terms": null,

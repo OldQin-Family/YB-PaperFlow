@@ -59,7 +59,7 @@ See [examples/](examples/README.md) for source drafts, gate metrics, and replay 
 From a text draft to a checkable delivery: read the draft, extract the numbers, lay out, render, pass the gate, write to disk, hand over fingerprints — seven stations, one pass.
 
 <p align="center">
-  <a href="assets/pipeline.png"><img src="assets/pipeline.png" width="894" alt="YB PaperFlow seven-station pipeline: read, take numbers, lay out, render, gate, write, fingerprints"></a><br>
+  <a href="assets/pipeline.png"><img src="assets/pipeline.png" width="894" alt="YB PaperFlow seven-station pipeline: read, extract the numbers, lay out, render, gate, write, fingerprints"></a><br>
   <sub>The seven-station pipeline, 2400×1700; 894px preview here — click for the full-size image</sub>
 </p>
 
@@ -92,7 +92,7 @@ You need five things:
 4. **Noto Serif SC**, in both Regular and SemiBold 600 weights;
 5. **Windows PowerShell** (or pwsh) — the shell host used to invoke headless Edge; `doctor` checks this as item 3.
 
-Pillow is the only required third-party Python package. `doctor` does not access the network or install anything automatically; it explicitly reports what is missing. Full acceptance testing for this release covered Windows with Microsoft Edge; other platforms were not included in that full test pass.
+Pillow is the only required third-party Python package. `doctor` does not access the network or install anything automatically; it explicitly reports what is missing. Full acceptance testing for this release covered Windows with Microsoft Edge; other platforms were not included in that full test pass. Eight rounds of blind real-machine tests between 0.4.4 and 0.9.0, run on mainstream Chinese office agents paired with their Flash-tier models; every round reached the delivery position.
 
 From the package root:
 
@@ -286,4 +286,4 @@ Every decision in this release was made by the people below.
 
 ---
 
-*YB PaperFlow 0.9.2 ｜ OldQin-Family ｜ MIT ｜ 2026-12*
+*YB PaperFlow 0.9.4 ｜ OldQin-Family ｜ MIT ｜ 2026-12*

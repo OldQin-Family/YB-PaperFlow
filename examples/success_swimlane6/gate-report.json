@@ -34,7 +34,7 @@
     },
     "pair": {
       "path": "fig.png.pair.json",
-      "sha256": "c815af41d4c31abd2f509e22f54e05c74990f3969aa3a24fde0c618603672136",
+      "sha256": "2f5d2f37d06a29c62504562d282ff80b14f9930f1f0cd95262e2fd3dec2dafed",
       "bytes": 495
     },
     "draft": {
@@ -49,8 +49,8 @@
     },
     "draft-lock": {
       "path": "draft-lock.json",
-      "sha256": "2d9690e18f0d2774507bd9d1d67ad8d05fa0f45861c76357b05c2554af2f95df",
-      "bytes": 575
+      "sha256": "8bd7cfccb24663624f83009ad6e402c388a03b9e74b314b45939bb832f2c77e6",
+      "bytes": 655
     },
     "confirmation": {
       "path": "确认来源.json",
@@ -404,7 +404,7 @@
     "text_width": 1656
   },
   "workdir": "<workdir>",
-  "package_version": "0.9.2",
+  "package_version": "0.9.4",
   "draft": {
     "path": "<path>/文字稿.md",
     "content_chars": 340,

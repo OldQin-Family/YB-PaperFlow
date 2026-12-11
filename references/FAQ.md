@@ -79,7 +79,7 @@ doctor 验 Regular 与 SemiBold 600 两档；缺字 **fail closed**，不会静�
 
 **Q21 `render` 报 `E_RENDER_FAILED detail=png_decode`，但 Edge 明明写了 N bytes，怎么办？**
 
-先跑 `py -B paperflow.py doctor --json --workdir <包外>`，看 `python` 与 `pillow` 两项。这两项才是产线实际运行环境；`py -c` 与 `py paperflow.py` 在多版本 Windows 上可能落到不同解释器。`pillow` 为红即装 Pillow，或用显式解释器重跑（如 `py -3.10 -B`）。**`png_decode` 目前不携带异常细节（0.9.3 会补），所以别先去怀疑 PNG 损坏或盘符。**
+先跑 `py -B paperflow.py doctor --json --workdir <包外>`，看 `python` 与 `pillow` 两项。这两项才是产线实际运行环境；`py -c` 与 `py paperflow.py` 在多版本 Windows 上可能落到不同解释器。`pillow` 为红即装 Pillow，或用显式解释器重跑（如 `py -3.10 -B`）。**`png_decode` 不携带异常细节，所以别先去怀疑 PNG 损坏或盘符。**
 
 ## 来历
 
